@@ -699,11 +699,8 @@ app-single-dataset, app-single-funding, app-single-funding-call, app-single-infr
   min-height: 75px;
 }
 
-// Consent management dialogs have no borders under the title and above the buttons
+// Consent management dialogs have no border above the buttons
 .consent-dialog {
-  .dialog-header {
-    border-bottom: none;
-  }
   .mdc-dialog__actions {
     border-top: none !important;
   }
