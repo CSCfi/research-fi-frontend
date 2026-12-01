@@ -72,6 +72,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   successTarget: ConsentTarget | undefined;
   private redirectTimer: ReturnType<typeof setInterval> | undefined;
   successModalTemplate = viewChild<TemplateRef<any>>('successModalTemplate');
+  grantTemplate = viewChild<TemplateRef<any>>('grantConsentTemplate');
 
   // The consent that is waiting for the confirmation of withdrawal
   pendingWithdrawTarget: ConsentTarget | undefined;
@@ -207,7 +208,9 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     // clear the selection, because the input doesn't have the name yet.
   }
 
-  // Selects the organization given in the url. Done only once, after the first load.
+  // Selects the organization given in the url and opens the confirmation of granting a consent for it. Done only once,
+  // after the first load, so the data of the organization is there. Nothing is opened, if the organization is not
+  // found among the organizations that the user can give a consent to, e.g. when the consent is already active.
   private preselectFromUrl() {
     const rorId = this.preselectRorId;
     this.preselectRorId = undefined;
@@ -218,6 +221,10 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     if (target) {
       this.selectedOrgNodeIds.set([target.orgNodeId]);
       this.searchText.set(this.localize(target.consentController?.organizationName));
+      const template = this.grantTemplate();
+      if (template) {
+        this.confirmGrant(target, template);
+      }
     }
   }
 
