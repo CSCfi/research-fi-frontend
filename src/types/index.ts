@@ -86,6 +86,7 @@ export type DialogAction = {
   iconAfter?: boolean;
   tertiary?: boolean;
   disabled?: boolean;
+  loading?: boolean;
 };
 
 // MyData

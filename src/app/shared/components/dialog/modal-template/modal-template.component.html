@@ -100,6 +100,7 @@
                         (click)="doAction(action)"
                         [content]="action.label"
                         [disabled]="action.disabled"
+                        [loading]="action.loading"
                 ></app-primary-action-button>
 
                 <app-secondary-button
@@ -107,6 +108,7 @@
                         (click)="doAction(action)"
                         [content]="action.label"
                         [disabled]="action.disabled"
+                        [loading]="action.loading"
                 ></app-secondary-button>
 
                 <app-tertiary-button
@@ -131,6 +133,7 @@
                   (click)="doAction(action)"
                   [content]="action.label"
                   [disabled]="action.disabled"
+                  [loading]="action.loading"
           ></app-primary-action-button>
 
           <app-secondary-button
@@ -138,6 +141,7 @@
                   (click)="doAction(action)"
                   [content]="action.label"
                   [disabled]="action.disabled"
+                  [loading]="action.loading"
           ></app-secondary-button>
 
           <app-tertiary-button

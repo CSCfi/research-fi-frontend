@@ -5,6 +5,15 @@
 // :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 // :license: MIT
 
+// Spinner in a button. It has the colour of the text of the button
+.button-spinner {
+  flex: 0 0 auto;
+  margin-right: 12px;
+  margin-left: -12px;
+  --mat-progress-spinner-active-indicator-color: currentColor;
+  --mdc-circular-progress-active-indicator-color: currentColor;
+}
+
 .primary-action,
 .secondary-button {
   &:active {
