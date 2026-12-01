@@ -22,7 +22,7 @@
 
       <!-- Organizations that the user can give a consent to -->
       @if (availableTargets().length > 0) {
-        <div class="ms-4 mt-4 d-flex flex-wrap align-items-center gap-3">
+        <div class="ms-4 my-4 d-flex flex-wrap align-items-center gap-3">
           <div ngCombobox #combobox="ngCombobox" filterMode="manual" class="consent-autocomplete">
             <div #origin class="consent-autocomplete-field" [class.has-selection]="!!selectedTarget()">
               <input
@@ -89,10 +89,12 @@
     <div class="px-3 mini-modal-width">
       @if (userName || userOrcid) {
         <p>
-          {{ concent_management_signed_in_as_user }}: <strong>{{ userName }}</strong>
+          {{ concent_management_signed_in_as_user }}:
+          <br>
+          <!-- The name and the ORCID id are on the same line, below the text -->
+          <strong>{{ userName }}</strong>
           @if (userOrcid) {
-            <br>
-            <img class="orcid-icon" src="assets/img/orcid_icon.svg" alt="Orcid -palvelun logo" />
+            <img class="orcid-icon ms-3" src="assets/img/orcid_icon.svg" alt="Orcid -palvelun logo" />
             <span>{{ userOrcid }}</span>
           }
         </p>
