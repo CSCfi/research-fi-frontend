@@ -16,7 +16,8 @@
     min-height: 210px;
   }
   .button-row {
-    height: 57px;
+    // Grows if the button text goes to multiple lines, so the button stays inside the card
+    min-height: 57px;
   }
 
   img.orcid-icon {

@@ -11,6 +11,7 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/ro
 import { of, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { AuthReadyService } from './auth-ready.service';
 
 // Remove in production
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -25,6 +26,7 @@ export const RETURN_URL_KEY = 'mydataReturnUrl';
 export class AuthGuard  {
   constructor(
     private readonly oidcSecurityService: OidcSecurityService,
+    private authReadyService: AuthReadyService,
     private router: Router,
     private appSettingsService: AppSettingsService,
     @Inject(PLATFORM_ID) private platformId: object
@@ -53,8 +55,9 @@ export class AuthGuard  {
       return false;
     };
 
-    return this.oidcSecurityService.isAuthenticated().pipe(
-      map((isAuthenticated) => {
+    // Wait for the session to be restored from storage, otherwise a page reload looks like a logged out user
+    return this.authReadyService.checkAuth().pipe(
+      map(({ isAuthenticated }) => {
 
         // Handling for service deployment.
         // Service deployment is divided into steps, current step number is in route query parameter 'step'.

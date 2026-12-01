@@ -1,0 +1,128 @@
+.consent-autocomplete {
+  // Grows next to the button, but not wider than 500px
+  flex: 1 1 300px;
+  max-width: 500px;
+}
+
+.consent-autocomplete-field {
+  display: flex;
+  position: relative;
+  align-items: center;
+  background-color: var(--purple-bg, #E8E8F5);
+  border: 1px solid #9F9FD4;
+  border-radius: 4px;
+}
+
+[ngComboboxInput] {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0 1rem;
+  border: none;
+  background: transparent;
+  font: inherit;
+}
+
+// No focus border after an organization has been selected
+[ngCombobox]:focus-within .consent-autocomplete-field:not(.has-selection) {
+  outline: 2px solid #4546B9;
+  outline-offset: -2px;
+}
+
+// The combobox keeps the popup in the DOM after it has been opened, so it is hidden when the combobox is closed
+[ngCombobox]:has([ngComboboxInput][aria-expanded='false']) .consent-autocomplete-popup {
+  display: none;
+}
+
+.consent-autocomplete-popup {
+  margin-top: 4px;
+  padding: 0.25rem;
+  border-radius: 4px;
+  background-color: #fff;
+  font-size: 0.9rem;
+}
+
+[ngListbox] {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+[ngOption] {
+  display: flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+[ngOption]:hover {
+  background-color: #E8E8F5;
+}
+
+[ngOption][data-active='true'] {
+  outline: 2px solid #4546B9;
+  outline-offset: -2px;
+}
+
+[ngOption][aria-selected='true'] {
+  background-color: #E8E8F5;
+  font-weight: bold;
+}
+
+.consent-autocomplete-empty {
+  padding: 0.5rem 1rem;
+  color: #666666;
+}
+
+.consent-info-box {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--orange, #B84F0A);
+  background: #F2B58C;
+}
+
+// Box for the content of the confirmation of granting a consent
+.consent-modal-box {
+  padding: 16px;
+  border-radius: 4px;
+  background: #E8E8F5;
+}
+
+img.orcid-icon {
+  height: 1.2rem;
+  width: auto;
+  margin-right: 0.5rem;
+}
+
+.consent-autocomplete-clear {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--purple-primary, #4546B9);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(69, 70, 185, 0.1);
+  }
+}
+
+.consent-spinner {
+  margin-top: 20px;
+}

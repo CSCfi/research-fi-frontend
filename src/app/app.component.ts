@@ -8,7 +8,7 @@
 import { Component, HostListener, inject, Inject, PLATFORM_ID, TransferState, DOCUMENT } from '@angular/core';
 import { isPlatformBrowser, JsonPipe, PlatformLocation, ViewportScroller } from '@angular/common';
 import { AppConfigService } from '@shared/services/app-config-service.service';
-import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { AuthReadyService } from './mydata/services/auth-ready.service';
 import { NavigationStart, Router, RouterOutlet } from '@angular/router';
 import { take } from 'rxjs/operators';
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -35,7 +35,7 @@ export class AppComponent {
 
   constructor(
     private appConfigService: AppConfigService,
-    private oidcSecurityService: OidcSecurityService,
+    private authReadyService: AuthReadyService,
     private appSettingsService: AppSettingsService,
     private resizeService: ResizeService,
     private router: Router,
@@ -93,7 +93,7 @@ export class AppComponent {
 
           // Start MyData auth process
           if (e.url.includes('/mydata')) {
-            this.oidcSecurityService.checkAuth().subscribe(({ isAuthenticated }) => {
+            this.authReadyService.checkAuth().subscribe(({ isAuthenticated }) => {
               // Set by AuthGuard when login was started from a link with login=1
               const returnUrl = sessionStorage.getItem(RETURN_URL_KEY);
               if (isAuthenticated && returnUrl) {
