@@ -22,10 +22,11 @@
 
       <!-- Organizations that the user can give a consent to -->
       @if (availableTargets().length > 0) {
-        <div class="ms-4 mt-4">
+        <div class="ms-4 mt-4 d-flex flex-wrap align-items-center gap-3">
           <div ngCombobox #combobox="ngCombobox" filterMode="manual" class="consent-autocomplete">
-            <div #origin class="consent-autocomplete-field">
+            <div #origin class="consent-autocomplete-field" [class.has-selection]="!!selectedTarget()">
               <input
+                      #searchInput
                       ngComboboxInput
                       (click)="combobox.open()"
                       (focus)="openOnFocus(combobox)"
@@ -33,6 +34,15 @@
                       [placeholder]="concent_management_search_placeholder"
                       [attr.aria-label]="concent_management_search_placeholder"
               />
+              <!-- Empties the text and the selection -->
+              @if (searchText()) {
+                <button type="button" class="consent-autocomplete-clear" [attr.aria-label]="clear_search_text"
+                        (click)="clearSearch(combobox, searchInput)">
+                  <svg viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="m4.267 12.667-.934-.934L7.067 8 3.333 4.267l.934-.934L8 7.067l3.733-3.734.934.934L8.934 8l3.733 3.733-.934.934L8 8.933l-3.733 3.734Z" fill="currentColor"/>
+                  </svg>
+                </button>
+              }
             </div>
 
             <ng-template ngComboboxPopupContainer>
@@ -55,24 +65,20 @@
             </ng-template>
           </div>
 
-          @if (selectedTarget(); as target) {
-            <div class="mt-3">
-              @if (target.consentPurpose?.length > 0) {
-                <ul class="mt-2 mb-2">
-                  @for (purpose of target.consentPurpose; track purpose.codeValue) {
-                    <li>{{ localize(purpose.codeLabel) }}</li>
-                  }
-                </ul>
-              }
-              <app-secondary-button
-                      [content]="concent_management_continue"
-                      [disabled]="processingOrgNodeId() !== undefined"
-                      (click)="confirmGrant(target, grantConsentTemplate)"
-              ></app-secondary-button>
-            </div>
-          }
+          <!-- The button is on the right side of the autocomplete. Disabled until an organization has been selected -->
+          <app-secondary-button
+                  [content]="select_text"
+                  [disabled]="!selectedTarget() || processingOrgNodeId() !== undefined"
+                  (click)="selectedTarget() && confirmGrant(selectedTarget(), grantConsentTemplate)"
+          ></app-secondary-button>
         </div>
       }
+    } @else {
+      <!-- The data is loading -->
+      <div class="d-flex flex-column align-items-center py-4">
+        <mat-spinner class="consent-spinner" [diameter]="48" i18n-aria-label="@@loading" aria-label="Ladataan"></mat-spinner>
+        <div class="mt-3 text-center" i18n="@@loading">Ladataan</div>
+      </div>
     }
   </div>
 </div>
@@ -93,7 +99,7 @@
       }
       <div class="consent-modal-box">
         <p>{{ concent_management_signed_in_as_user_p1 }} {{ research_fi }}{{ concent_management_signed_in_as_user_p2 }}</p>
-        <app-consent-details [target]="target"></app-consent-details>
+        <app-consent-details [target]="target" [boldName]="true"></app-consent-details>
       </div>
     </div>
   }

@@ -14,6 +14,8 @@ export class ConsentDetailsComponent {
   private modelUtils = inject(ModelUtilsService);
 
   target = input.required<ConsentTarget>();
+  // Shows the name of the organization in bold
+  boldName = input(false);
 
   concent_management_by_your_cocent_text = $localize`:@@concent_management_by_your_cocent_text:Suostumuksellasi`;
   concent_management_can = $localize`:@@concent_management_can:voi`;

@@ -4,6 +4,7 @@ import { Combobox, ComboboxInput, ComboboxPopupContainer } from '@angular/aria/c
 import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute } from '@angular/router';
 import { Listbox, Option } from '@angular/aria/listbox';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { OverlayModule } from '@angular/cdk/overlay';
 import { SecondaryButtonComponent } from '@shared/components/buttons/secondary-button/secondary-button.component';
 import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.component';
@@ -32,6 +33,7 @@ type ActionResult = 'success' | 'stale' | 'error' | 'busy';
   imports: [
     SecondaryButtonComponent,
     SvgSpritesComponent,
+    MatProgressSpinner,
     DatePipe,
     ConsentAccordionComponent,
     Combobox,
@@ -181,6 +183,15 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
         combobox.open();
       }
     });
+  }
+
+  // Empties the text and the selection, and shows all the organizations again
+  clearSearch(combobox: Combobox<any>, input: HTMLInputElement) {
+    this.searchText.set('');
+    this.selectedOrgNodeIds.set([]);
+    // The focus handler doesn't open the list, if the input already has the focus
+    input.focus();
+    combobox.open();
   }
 
   onTargetSelected(orgNodeIds: number[]) {
@@ -483,7 +494,8 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   concent_management_cancel_confirm_info_box1 = $localize`:@@concent_management_cancel_confirm_info_box1:Suostumuksen peruuttaminen ei vaikuta`;
   concent_management_cancel_confirm_info_box2 = $localize`:@@concent_management_cancel_confirm_info_box2:-palveluun jo tallennettuihin tietoihin`;
   concent_management_success_modal_heading = $localize`:@@concent_management_success_modal_heading:Suostumus annettu`;
-  concent_management_continue = $localize`:@@continue:Jatka`;
+  clear_search_text = $localize`:@@resetSearchTooltip:Tyhjennä haku`;
+  select_text = $localize`:@@select:Valitse`;
   cancel_text = $localize`:@@cancel:Peruuta`;
 
 

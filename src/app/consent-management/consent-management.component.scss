@@ -1,4 +1,6 @@
 .consent-autocomplete {
+  // Grows next to the button, but not wider than 500px
+  flex: 1 1 300px;
   max-width: 500px;
 }
 
@@ -20,7 +22,8 @@
   font: inherit;
 }
 
-[ngCombobox]:focus-within .consent-autocomplete-field {
+// No focus border after an organization has been selected
+[ngCombobox]:focus-within .consent-autocomplete-field:not(.has-selection) {
   outline: 2px solid #4546B9;
   outline-offset: -2px;
 }
@@ -85,7 +88,7 @@
 // Box for the content of the confirmation of granting a consent
 .consent-modal-box {
   padding: 16px;
-  border-radius: 6px;
+  border-radius: 4px;
   background: #E8E8F5;
 }
 
@@ -93,4 +96,33 @@ img.orcid-icon {
   height: 1.2rem;
   width: auto;
   margin-right: 0.5rem;
+}
+
+.consent-autocomplete-clear {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--purple-primary, #4546B9);
+  cursor: pointer;
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  &:hover {
+    background: rgba(69, 70, 185, 0.1);
+  }
+}
+
+.consent-spinner {
+  margin-top: 20px;
 }

@@ -105,12 +105,39 @@ h3 {
   flex: 0 0 auto;
   padding: 0.5rem 1.2rem 0.5rem 0;
 
+  &.consent-action-cancel {
+    margin-left: 20px;
+  }
+
   // The button is inside the secondary button component, so its styles need ::ng-deep. Only the cancel button is red.
   &.consent-action-cancel ::ng-deep .secondary-button {
     background: #fff;
     color: var(--OWS-categories-Other, #D52110);
     border-radius: 6px;
     border: 2px solid var(--OWS-categories-Other, #D52110);
+  }
+}
+
+// On mobile widths a long button text (e.g. "Jatka suostumuksen voimassaoloa") goes to multiple lines
+@media (max-width: 767.98px) {
+  .consent-action {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+
+    ::ng-deep app-secondary-button {
+      display: block;
+      max-width: 100%;
+    }
+
+    ::ng-deep .secondary-button {
+      height: auto;
+      max-width: 100%;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      white-space: normal;
+      line-height: 1.3;
+    }
   }
 }
 
