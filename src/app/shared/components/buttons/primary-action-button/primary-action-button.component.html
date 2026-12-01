@@ -12,11 +12,15 @@ Copyright 2019 Ministry of Education and Culture, Finland
   [class.rounded-0]="disabledRounded"
   [class.beta-button]="betaButton"
   [class.px-0]="px0"
-  [disabled]="disabled"
+  [disabled]="disabled || loading"
+  [attr.aria-busy]="loading || null"
   matRipple
   (focus)="handleFocus()"
   >
-  <span class="d-flex justify-content-center">
+  <span class="d-flex justify-content-center align-items-center">
+    @if (loading) {
+      <mat-spinner class="button-spinner" [diameter]="18" aria-hidden="true"></mat-spinner>
+    }
     @if (!!svgSymbolName && !iconAfter) {
       <app-svg-sprites [ngClass]="{ 'd-none d-sm-inline': noSmIcon }"
       [iconName]="svgSymbolName" [cssClass]="svgCssClass"></app-svg-sprites>

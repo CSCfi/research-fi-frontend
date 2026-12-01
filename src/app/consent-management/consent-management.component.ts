@@ -337,9 +337,14 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     this.closeConfirmDialog(result);
   }
 
-  // The buttons of the dialog are disabled while the request is running. A new array makes the dialog update them.
+  // The buttons of the dialog are disabled while the request is running, and the confirm button (the one that runs
+  // the request) has a spinner. A new array makes the dialog update the buttons.
   private setDialogActionsDisabled(disabled: boolean) {
-    this.currentDialogActions = this.currentDialogActions?.map((action) => ({ ...action, disabled }));
+    this.currentDialogActions = this.currentDialogActions?.map((action) => ({
+      ...action,
+      disabled,
+      loading: disabled && action.method === 'add',
+    }));
   }
 
   // Closes the confirmation dialog when the request is done. After an error the dialog stays open, so the user can
