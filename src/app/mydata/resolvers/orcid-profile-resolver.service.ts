@@ -5,7 +5,8 @@
 //  :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 //  :license: MIT
 
-import { Injectable, OnDestroy } from '@angular/core';
+import { Inject, Injectable, isDevMode, OnDestroy, PLATFORM_ID } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 import { ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { ProfileService } from '@mydata/services/profile.service';
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -21,10 +22,16 @@ export class OrcidProfileResolverService  implements OnDestroy {
   constructor(
     private oidcSecurityService: OidcSecurityService,
     private profileService: ProfileService,
-    private appSettingsService: AppSettingsService
+    private appSettingsService: AppSettingsService,
+    @Inject(PLATFORM_ID) private platformId: object
   ) {}
 
   resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    // Development only: there is no session on the dev server, see AuthGuard
+    if (isDevMode() && isPlatformServer(this.platformId)) {
+      return { orcid: '' };
+    }
+
     /*
      * Get orcid profile data before rendering route.
      * Data is stored in profile service

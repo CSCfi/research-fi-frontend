@@ -5,12 +5,13 @@
 //  :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 //  :license: MIT
 
-import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser, isPlatformServer } from '@angular/common';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
 import { of, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { AuthReadyService } from './auth-ready.service';
 
 // Remove in production
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -25,6 +26,7 @@ export const RETURN_URL_KEY = 'mydataReturnUrl';
 export class AuthGuard  {
   constructor(
     private readonly oidcSecurityService: OidcSecurityService,
+    private authReadyService: AuthReadyService,
     private router: Router,
     private appSettingsService: AppSettingsService,
     @Inject(PLATFORM_ID) private platformId: object
@@ -36,6 +38,13 @@ export class AuthGuard  {
   ): Observable<boolean> {
     // if (this.appSettingsService.myDataSettings.develop) return of(true);
     const handleUnauthorized = () => {
+      // Development only: the dev server renders the page on reload and can't see the browser session.
+      // Redirecting there sends every reload to the start page, so let the server render the route
+      // and let the browser run the guard again with the restored session.
+      if (isDevMode() && isPlatformServer(this.platformId)) {
+        return true;
+      }
+
       // Partner links carry login=1 to skip the start page and go straight to login.
       // Browser only: authorize() and sessionStorage are not available during SSR.
       if (route.queryParams.login === '1' && isPlatformBrowser(this.platformId)) {
@@ -53,8 +62,9 @@ export class AuthGuard  {
       return false;
     };
 
-    return this.oidcSecurityService.isAuthenticated().pipe(
-      map((isAuthenticated) => {
+    // Wait for the session to be restored from storage, otherwise a page reload looks like a logged out user
+    return this.authReadyService.checkAuth().pipe(
+      map(({ isAuthenticated }) => {
 
         // Handling for service deployment.
         // Service deployment is divided into steps, current step number is in route query parameter 'step'.

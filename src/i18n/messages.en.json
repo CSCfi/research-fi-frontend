@@ -1339,6 +1339,9 @@
         "infraIsPartOfNumberSentenceStart": "Belongs to",
         "infraIsPartOfNumberSentenceEnd": "infrastructures",
         "infraHasPartNumberSentenceStart": "Includes",
-        "infraHasPartNumberSentenceEnd": "infrastrucutures"
+        "infraHasPartNumberSentenceEnd": "infrastrucutures",
+        "concent_management_code1": "Preparation and pre-filling of funding applications",
+        "concent_management_code2": "Reporting and monitoring of awarded funding",
+        "concent_management_code3": "Analysis of applied and awarded funding"
     }
 }

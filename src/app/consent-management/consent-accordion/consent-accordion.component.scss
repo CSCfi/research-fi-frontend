@@ -1,0 +1,121 @@
+:host {
+  display: block;
+  --senary-contrast: #666666;
+  --tertiary-contrast: #4b4b4b;
+  --secondary-contrast: #000000;
+  --purple-primary: #4546B9;
+  --purple-dark-bg: #C5C5E5;
+  --purple-bg: #E8E8F5;
+}
+
+[ngAccordionGroup] {
+  width: 100%;
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: none !important;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 0;
+  color: var(--secondary-contrast);
+  box-sizing: border-box;
+}
+
+.accordion-section-wrap {
+  word-wrap: break-word;
+  outline: 2px solid var(--purple-dark-bg);
+  outline-offset: -2px;
+  background: var(--purple-bg);
+  margin-bottom: 15px;
+  &:hover {
+    .accordion-section-toggle-switch {
+      text-decoration: underline;
+    }
+  }
+  // Ended consents (cancelled or expired) are shown more muted
+  &.consent-inactive {
+    outline-color: var(--gray-bg, #BFBFBF);
+    background: var(--gray-light-bg, #EBEBEB);
+  }
+  // Only the card that has the focus (the title or a button inside the card) gets the border, so there is
+  // only one at a time even if several panels are open
+  &:focus-within {
+    outline-color: var(--purple-primary);
+  }
+}
+
+.consent-accordion-header {
+  display: flex;
+  align-items: center;
+  // On narrow widths the buttons move to the next line instead of overflowing out of the card
+  flex-wrap: wrap;
+}
+
+[ngAccordionTrigger] {
+  // Can shrink, so the buttons next to it stay inside the card
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  outline: none;
+  cursor: pointer;
+  padding: 1.2rem;
+}
+[ngAccordionTrigger][aria-expanded='true'] {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.consent-title {
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+.consent-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  font-weight: normal;
+  font-size: 0.875rem;
+  color: var(--tertiary-contrast);
+}
+
+.accordion-section-toggle-switch {
+  flex: 0 0 auto;
+  background: none;
+  border: 0;
+  padding: 0.5rem 1.2rem 0.5rem 0;
+  cursor: pointer;
+  color: var(--purple-primary);
+  font-weight: normal;
+  .toggle-icon {
+    display: block;
+    width: 20px;
+    height: 20px;
+    // Does not shrink, even if the row is tight
+    flex: 0 0 20px;
+  }
+}
+
+
+.consent-action {
+  flex: 0 0 auto;
+  padding: 0.5rem 1.2rem 0.5rem 0;
+
+  // The button is inside the secondary button component, so its styles need ::ng-deep. Only the cancel button is red.
+  &.consent-action-cancel ::ng-deep .secondary-button {
+    background: #fff;
+    color: var(--OWS-categories-Other, #D52110);
+    border-radius: 6px;
+    border: 2px solid var(--OWS-categories-Other, #D52110);
+  }
+}
+
+.consent-panel-content {
+  padding: 0 1.2rem 1.2rem 1.2rem;
+  color: var(--tertiary-contrast);
+  font-size: 0.875rem;
+}

@@ -1,0 +1,71 @@
+<div ngAccordionGroup class="basic-accordion" [multiExpandable]="true">
+  @for (target of targets(); track trackKey(target)) {
+    <div class="accordion-section-wrap" [class.consent-inactive]="!isActive(target)">
+      <h3 class="consent-accordion-header">
+        <span ngAccordionTrigger class="accordion-section-trigger" [panel]="panel" #trigger="ngAccordionTrigger">
+          <span class="consent-title">{{ localize(target.consentController?.organizationName) }}</span>
+          <span class="consent-dates">
+            @if (isWithdrawn(target)) {
+              <span>{{ concent_management_state_cancelled }}: {{ toDate(target.consent.consentWithdrawnDate) | date: 'd.M.yyyy' }}</span>
+            } @else {
+              @if (target.consent?.consentGrantedDate) {
+                <span>{{ concent_management_state_given }}: {{ toDate(target.consent.consentGrantedDate) | date: 'd.M.yyyy' }}</span>
+              }
+              @if (target.consent?.consentExpireDate) {
+                <span>{{ concent_management_state_ends_on }}: {{ toDate(target.consent.consentExpireDate) | date: 'd.M.yyyy' }}</span>
+              }
+            }
+          </span>
+        </span>
+
+        <!-- The button is not part of the trigger, so using it doesn't open or close the panel -->
+        <span class="consent-action" [class.consent-action-cancel]="isActive(target)">
+          @if (isActive(target)) {
+            <app-secondary-button
+                    [content]="concent_management_cancel_concent"
+                    [disabled]="processingOrgNodeId() !== undefined"
+                    (click)="withdraw.emit(target)"
+            ></app-secondary-button>
+          } @else if (canContinue(target)) {
+            <app-secondary-button
+                    [content]="concent_management_continue_concent"
+                    [disabled]="processingOrgNodeId() !== undefined"
+                    (click)="continueConsent.emit(target)"
+            ></app-secondary-button>
+          }
+        </span>
+
+        <!-- Folds the panel like the title does. The title is the accessible control, so this is hidden from keyboard and screen readers -->
+        <button type="button" class="accordion-section-toggle-switch" aria-hidden="true" tabindex="-1"
+                (click)="trigger.toggle()">
+          <!-- Inline icons instead of the svg sprite file, so they don't depend on the file being loaded -->
+          @if (!trigger.expanded()) {
+            <svg class="toggle-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M7.998 12.06 1.28 5.342l1.414-1.414 5.304 5.304L13.3 3.928l1.414 1.414-6.717 6.718Z" fill="currentColor"/>
+            </svg>
+          } @else {
+            <svg class="toggle-icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M7.998 3.94 1.28 10.658l1.414 1.414 5.304-5.304 5.303 5.304 1.414-1.414L7.998 3.94Z" fill="currentColor"/>
+            </svg>
+          }
+        </button>
+      </h3>
+
+      <div ngAccordionPanel #panel="ngAccordionPanel">
+        <ng-template ngAccordionContent>
+          <div class="consent-panel-content">
+            @if (isActive(target)) {
+              <app-consent-details [target]="target"></app-consent-details>
+            } @else if (target.consentPurpose?.length > 0) {
+              <ul class="mt-2 mb-0">
+                @for (purpose of target.consentPurpose; track purpose.codeValue) {
+                  <li>{{ localize(purpose.codeLabel) }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </ng-template>
+      </div>
+    </div>
+  }
+</div>
