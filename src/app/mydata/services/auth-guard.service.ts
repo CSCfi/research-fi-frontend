@@ -5,8 +5,8 @@
 //  :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 //  :license: MIT
 
-import { Inject, Injectable, isDevMode, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser, isPlatformServer } from '@angular/common';
+import { Inject, Injectable, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/router';
 import { of, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
@@ -38,13 +38,6 @@ export class AuthGuard  {
   ): Observable<boolean> {
     // if (this.appSettingsService.myDataSettings.develop) return of(true);
     const handleUnauthorized = () => {
-      // Development only: the dev server renders the page on reload and can't see the browser session.
-      // Redirecting there sends every reload to the start page, so let the server render the route
-      // and let the browser run the guard again with the restored session.
-      if (isDevMode() && isPlatformServer(this.platformId)) {
-        return true;
-      }
-
       // Partner links carry login=1 to skip the start page and go straight to login.
       // Browser only: authorize() and sessionStorage are not available during SSR.
       if (route.queryParams.login === '1' && isPlatformBrowser(this.platformId)) {

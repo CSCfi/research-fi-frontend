@@ -5,8 +5,7 @@
 //  :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 //  :license: MIT
 
-import { Inject, Injectable, isDevMode, OnDestroy, PLATFORM_ID } from '@angular/core';
-import { isPlatformServer } from '@angular/common';
+import { Injectable, OnDestroy } from '@angular/core';
 import { ActivatedRouteSnapshot, Router, RouterStateSnapshot } from '@angular/router';
 import { ProfileService } from '@mydata/services/profile.service';
 import { Subject, takeUntil } from 'rxjs';
@@ -19,19 +18,10 @@ import { cloneDeep } from 'lodash-es';
 export class MyDataProfileResolverService implements OnDestroy {
   unsubscribeOnDestroy = new Subject();
 
-  constructor(
-    private profileService: ProfileService,
-    private router: Router,
-    @Inject(PLATFORM_ID) private platformId: object
-  ) {
+  constructor(private profileService: ProfileService, private router: Router) {
   }
 
   async resolve(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
-    // Development only: there is no session on the dev server, see AuthGuard
-    if (isDevMode() && isPlatformServer(this.platformId)) {
-      return { name: '', profileData: [] };
-    }
-
 
     // await this.profileService.getProfileData().then((value) => {});
 

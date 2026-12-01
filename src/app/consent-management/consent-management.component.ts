@@ -319,7 +319,11 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   private async submitWithdraw(target: ConsentTarget) {
     this.setDialogActionsDisabled(true);
-    this.closeConfirmDialog(await this.withdrawConsent(target));
+    const result = await this.withdrawConsent(target);
+    if (result === 'success') {
+      this.snackbarService.show(this.concent_management_cancelled_succesfully, 'success');
+    }
+    this.closeConfirmDialog(result);
   }
 
   // The buttons of the dialog are disabled while the request is running. A new array makes the dialog update them.
@@ -445,6 +449,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   concent_management_caption = $localize`:@@concent_management_caption:Suostumusten hallinta`;
   concent_management_search_placeholder = $localize`:@@concent_management_search_placeholder:Hae organisaatiota`;
   concent_management_no_search_results = $localize`:@@concent_management_no_search_results:Ei hakutuloksia`;
+  concent_management_cancelled_succesfully = $localize`:@@concent_management_cancelled_succesfully:Suostumus on peruutettu onnistuneesti`;
   concent_management_error_text_fetch = $localize`:@@concent_management_error_text_fetch:Virhe suostumustietojen hakemisessa.`;
   concent_management_intro1_p1 = $localize`:@@concent_management_intro1_p1:Suostumuksellasi`;
   research_fi = $localize`:@@footer.title.portal:Tiedejatutkimus.fi`;
