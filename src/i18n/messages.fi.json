@@ -1387,6 +1387,8 @@
         "concent_management_success_modal_text2": "voi nyt hakea tietojasi.",
         "concent_management_success_modal_text3": "Sinut ohjataan takaisin tietoja hyödyntävään palveluun",
         "concent_management_success_modal_text4": "sekunnin kuluttua",
-        "concent_management_cancelled_succesfully": "Suostumus on peruutettu onnistuneesti"
+        "concent_management_cancelled_succesfully": "Suostumus on peruutettu onnistuneesti",
+        "concent_management_active_concents": "Voimassaolevat suostumukset",
+        "concent_management_inactive_concents": "Päättyneet suostumukset"
     }
 }

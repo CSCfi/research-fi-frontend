@@ -56,6 +56,8 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   // Consent history of the user, active and inactive records. One organization can have several records.
   consentRecords = signal<ConsentTarget[]>([]);
   hasActiveConsents = computed(() => this.consentRecords().some((record) => isConsentActive(record.consent)));
+  activeConsentRecords = computed(() => this.consentRecords().filter((record) => isConsentActive(record.consent)));
+  inactiveConsentRecords = computed(() => this.consentRecords().filter((record) => !isConsentActive(record.consent)));
   availableTargets = signal<ConsentTarget[]>([]);
   loading = true;
   // Set while granting or withdrawing, so that only one action runs at a time
@@ -494,6 +496,8 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   concent_management_code1 = $localize`:@@concent_management_code1:Rahoitushakemusten valmistelu ja esitäyttö`;
   concent_management_code2 = $localize`:@@concent_management_code2:Myönnetyn rahoituksen raportointi ja seuranta`;
   concent_management_code3 = $localize`:@@concent_management_code3:Haetun ja myönnetyn rahoituksen analyysi`;
+  concent_management_active_concents = $localize`:@@concent_management_active_concents:Voimassaolevat suostumukset`;
+  concent_management_inactive_concents = $localize`:@@concent_management_inactive_concents:Päättyneet suostumukset`;
   concent_management_you_havent_given_any_concents = $localize`:@@concent_management_you_havent_given_any_concents:Et ole vielä tehnyt luvituksia`;
   concent_management_error_text_save = $localize`:@@concent_management_error_text_save:Virhe suostumustietojen tallentamisessa`;
   concent_management_cancel_confirm1 = $localize`:@@concent_management_cancel_confirm1:Suostumuksen peruuttaminen poistaa organisaatiolle`;

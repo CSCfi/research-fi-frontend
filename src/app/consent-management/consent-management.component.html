@@ -9,10 +9,24 @@
       }
 
       <!-- Active consents -->
-      @if (consentRecords().length > 0) {
+      @if (activeConsentRecords().length > 0) {
         <div class="mt-4">
+          <h4>{{ concent_management_active_concents }}</h4>
           <app-consent-accordion
-                  [targets]="consentRecords()"
+                  [targets]="activeConsentRecords()"
+                  [processingOrgNodeId]="processingOrgNodeId()"
+                  (withdraw)="confirmWithdraw($event, withdrawConsentTemplate)"
+                  (continueConsent)="confirmGrant($event, grantConsentTemplate)"
+          ></app-consent-accordion>
+        </div>
+      }
+
+      <!-- Cancelled and expired consents -->
+      @if (inactiveConsentRecords().length > 0) {
+        <div class="mt-4">
+          <h4>{{ concent_management_inactive_concents }}</h4>
+          <app-consent-accordion
+                  [targets]="inactiveConsentRecords()"
                   [processingOrgNodeId]="processingOrgNodeId()"
                   (withdraw)="confirmWithdraw($event, withdrawConsentTemplate)"
                   (continueConsent)="confirmGrant($event, grantConsentTemplate)"
