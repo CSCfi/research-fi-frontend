@@ -52,19 +52,30 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
   private platformId = inject(PLATFORM_ID);
 
-  // Targets with an active consent of the user, and targets that the user can still give a consent to
   // Consent history of the user, active and inactive records. One organization can have several records.
   consentRecords = signal<ConsentTarget[]>([]);
-  hasActiveConsents = computed(() => this.consentRecords().some((record) => isConsentActive(record.consent)));
   activeConsentRecords = computed(() => this.consentRecords().filter((record) => isConsentActive(record.consent)));
-  inactiveConsentRecords = computed(() => this.consentRecords().filter((record) => !isConsentActive(record.consent)));
+
+  // The records are sorted by granted date, newest first.
+  inactiveConsentRecords = computed(() => {
+    const seen = new Set<number>(this.activeConsentRecords().map((record) => record.orgNodeId));
+    return this.consentRecords().filter((record) => {
+      if (isConsentActive(record.consent) || seen.has(record.orgNodeId)) {
+        return false;
+      }
+      seen.add(record.orgNodeId);
+      return true;
+    });
+  });
   availableTargets = signal<ConsentTarget[]>([]);
   loading = true;
+
   // Set while granting or withdrawing, so that only one action runs at a time
   processingOrgNodeId = signal<number | undefined>(undefined);
 
   // ROR identifier from the url. The organization is preselected in the autocomplete, when the first load is ready
   private preselectRorId: string | undefined;
+
   // Where the user is sent back after giving a consent. Only a safe url is kept, see parseReturnUrl
   returnUrl: string | undefined;
 
@@ -78,6 +89,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   // The consent that is waiting for the confirmation of withdrawal
   pendingWithdrawTarget: ConsentTarget | undefined;
+
   // The organization that is waiting for the confirmation of granting a consent
   pendingGrantTarget: ConsentTarget | undefined;
 
@@ -156,7 +168,6 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   private normalizeRor(ror: string | null | undefined): string | undefined {
     return ror?.trim().replace(/^https?:\/\/ror\.org\//i, '').toLowerCase() || undefined;
   }
-
 
   // Picks the text in the current ui locale, falls back to other languages
   localize(text: ConsentLocalizedText): string {
@@ -250,8 +261,8 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
         [targets, records] = await Promise.all([this.consentService.getTargets(), this.consentService.getConsents()]);
       }
       this.consentRecords.set(this.sortRecords(records));
-      // On the targets endpoint consent is an empty object, if the user has no active consent for the target
-      this.availableTargets.set(targets.filter((target) => Object.keys(target.consent ?? {}).length === 0));
+      // All targets from the back end are listed, also those the user has already given a consent to
+      this.availableTargets.set(targets);
       // The selected organization is not available anymore, e.g. after granting the consent
       if (!this.availableTargets().some((target) => target.orgNodeId === this.selectedOrgNodeIds()[0])) {
         this.selectedOrgNodeIds.set([]);
@@ -455,6 +466,9 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
       const refreshOnlyReasons = ['consent already exists', 'consent not found', 'consent target not found'];
       if (refreshOnlyReasons.includes(error?.error?.reason)) {
         result = 'stale';
+        if (error.error.reason === 'consent already exists') {
+          this.snackbarService.show(this.concent_management_concent_already_exists, 'error');
+        }
       } else {
         this.snackbarService.show(this.concent_management_error_text_save, 'error');
       }
@@ -480,7 +494,6 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   research_fi = $localize`:@@footer.title.portal:Tiedejatutkimus.fi`;
 
   concent_management_intro1_p2 = $localize`:@@concent_management_intro1_p2:-palvelun ulkopuoliset tahot voivat hakea profiiliisi tallennettuja ja julkaistuja tietoja omiin palveluihinsa. Voit peruuttaa suostumuksesi milloin tahansa. Peruuttaminen estää uusien tietojen luovuttamisen tämän suostumuksen perusteella, mutta ei vaikuta tietoihin, jotka on jo aiemmin siirretty toisen organisaation järjestelmiin.`;
-  concent_management_intro2 = $localize`:@@concent_management_intro2:Alla näet voimassa olevat suostumukset tietojen luovuttamiseen sekä mahdolliset organisaatiot tai niiden palvelut, joille voit tietojasi luovuttaa.`;
   concent_management_give_concent_button = $localize`:@@concent_management_give_concent_button:Salli julkaisemiesi tietojesi luovuttaminen`;
   concent_management_signed_in_as_user = $localize`:@@concent_management_signed_in_as_user:Olet kirjautunut käyttäjänä`;
   concent_management_signed_in_as_user_p1 = $localize`:@@concent_management_signed_in_as_user_p1:Voit antaa suostumuksen siihen, että profiiliisi tallennettuja ja julkaistuja tietoja luovutetaan`;
@@ -497,8 +510,12 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   concent_management_code2 = $localize`:@@concent_management_code2:Myönnetyn rahoituksen raportointi ja seuranta`;
   concent_management_code3 = $localize`:@@concent_management_code3:Haetun ja myönnetyn rahoituksen analyysi`;
   concent_management_active_concents = $localize`:@@concent_management_active_concents:Voimassaolevat suostumukset`;
+  concent_management_new_concent = $localize`:@@concent_management_new_concent:Uusi suostumus`;
+  concent_management_select_funder_name = $localize`:@@concent_management_select_funder_name:Valitse rahoittajan nimi`;
+  concent_management_type_to_show_suggestions = $localize`:@@concent_management_type_to_show_suggestions:Kirjoita nähdäksesi ehdotuksia`;
+  concent_management_no_active_concents = $localize`:@@concent_management_no_active_concents:Ei voimassaolevia suostumuksia`;
   concent_management_inactive_concents = $localize`:@@concent_management_inactive_concents:Päättyneet suostumukset`;
-  concent_management_you_havent_given_any_concents = $localize`:@@concent_management_you_havent_given_any_concents:Et ole vielä tehnyt luvituksia`;
+  concent_management_concent_already_exists = $localize`:@@concent_management_concent_already_exists:Sinulla on jo voimassaoleva suostumus valitun organisaation kanssa.`;
   concent_management_error_text_save = $localize`:@@concent_management_error_text_save:Virhe suostumustietojen tallentamisessa`;
   concent_management_cancel_confirm1 = $localize`:@@concent_management_cancel_confirm1:Suostumuksen peruuttaminen poistaa organisaatiolle`;
   concent_management_cancel_confirm2 = $localize`:@@concent_management_cancel_confirm2:annetun suostumuksen nähdä profiiliisi tallennetut tiedot.`;

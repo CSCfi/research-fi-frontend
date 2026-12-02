@@ -2,29 +2,26 @@
   <div class="col-12 pt-3 pb-2">
     <h3>{{concent_management_caption}}</h3>
     <div class="pt-2">{{concent_management_intro1_p1}} {{research_fi}}{{concent_management_intro1_p2}}</div>
-    <div class="mt-4">{{ concent_management_intro2 }}</div>
     @if (!loading) {
-      @if (!hasActiveConsents()) {
-        <div class="ms-4 mt-4">{{ concent_management_you_havent_given_any_concents }}</div>
-      }
-
       <!-- Active consents -->
-      @if (activeConsentRecords().length > 0) {
-        <div class="mt-4">
-          <h4>{{ concent_management_active_concents }}</h4>
+      <div class="mt-4">
+        <h4 class="mb-3">{{ concent_management_active_concents }}</h4>
+        @if (activeConsentRecords().length > 0) {
           <app-consent-accordion
                   [targets]="activeConsentRecords()"
                   [processingOrgNodeId]="processingOrgNodeId()"
                   (withdraw)="confirmWithdraw($event, withdrawConsentTemplate)"
                   (continueConsent)="confirmGrant($event, grantConsentTemplate)"
           ></app-consent-accordion>
-        </div>
-      }
+        } @else {
+          <div>{{ concent_management_no_active_concents }}</div>
+        }
+      </div>
 
       <!-- Cancelled and expired consents -->
       @if (inactiveConsentRecords().length > 0) {
         <div class="mt-4">
-          <h4>{{ concent_management_inactive_concents }}</h4>
+          <h4 class="mb-3">{{ concent_management_inactive_concents }}</h4>
           <app-consent-accordion
                   [targets]="inactiveConsentRecords()"
                   [processingOrgNodeId]="processingOrgNodeId()"
@@ -34,59 +31,59 @@
         </div>
       }
 
-      <!-- Organizations that the user can give a consent to -->
-      @if (availableTargets().length > 0) {
-        <div class="ms-4 my-4 d-flex flex-wrap align-items-center gap-3">
-          <div ngCombobox #combobox="ngCombobox" filterMode="manual" class="consent-autocomplete">
-            <div #origin class="consent-autocomplete-field" [class.has-selection]="!!selectedTarget()">
-              <input
-                      #searchInput
-                      ngComboboxInput
-                      (click)="combobox.open()"
-                      (focus)="openOnFocus(combobox)"
-                      [(value)]="searchText"
-                      [placeholder]="concent_management_search_placeholder"
-                      [attr.aria-label]="concent_management_search_placeholder"
-              />
-              <!-- Empties the text and the selection -->
-              @if (searchText()) {
-                <button type="button" class="consent-autocomplete-clear" [attr.aria-label]="clear_search_text"
-                        (click)="clearSearch(combobox, searchInput)">
-                  <svg viewBox="0 0 16 16" aria-hidden="true">
-                    <path d="m4.267 12.667-.934-.934L7.067 8 3.333 4.267l.934-.934L8 7.067l3.733-3.734.934.934L8.934 8l3.733 3.733-.934.934L8 8.933l-3.733 3.734Z" fill="currentColor"/>
-                  </svg>
-                </button>
-              }
-            </div>
-
-            <ng-template ngComboboxPopupContainer>
-              <ng-template
-                      [cdkConnectedOverlay]="{origin, usePopover: 'inline', matchWidth: true}"
-                      [cdkConnectedOverlayOpen]="true"
-              >
-                <div class="consent-autocomplete-popup">
-                  <div ngListbox [multi]="false" [values]="selectedOrgNodeIds()" (valuesChange)="onTargetSelected($event)">
-                    @for (target of filteredTargets(); track target.orgNodeId) {
-                      <div ngOption [value]="target.orgNodeId" [label]="localize(target.consentController?.organizationName)">
-                        <span>{{ localize(target.consentController?.organizationName) }}</span>
-                      </div>
-                    } @empty {
-                      <div class="consent-autocomplete-empty">{{ concent_management_no_search_results }}</div>
-                    }
-                  </div>
-                </div>
-              </ng-template>
-            </ng-template>
+      <!-- Organizations that the user can give a consent to. Always shown, also when there are no available targets -->
+      <h4 class="mt-2 mb-0">{{ concent_management_new_concent }}</h4>
+      <label for="consent-search" class="mt-2 d-block">{{ concent_management_select_funder_name }}</label>
+      <div class="mt-1 mb-4 d-flex flex-wrap align-items-center gap-3">
+        <div ngCombobox #combobox="ngCombobox" filterMode="manual" class="consent-autocomplete">
+          <div #origin class="consent-autocomplete-field" [class.has-selection]="!!selectedTarget()">
+            <input
+                    #searchInput
+                    id="consent-search"
+                    ngComboboxInput
+                    (click)="combobox.open()"
+                    (focus)="openOnFocus(combobox)"
+                    [(value)]="searchText"
+                    [placeholder]="concent_management_type_to_show_suggestions"
+            />
+            <!-- Empties the text and the selection -->
+            @if (searchText()) {
+              <button type="button" class="consent-autocomplete-clear" [attr.aria-label]="clear_search_text"
+                      (click)="clearSearch(combobox, searchInput)">
+                <svg viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="m4.267 12.667-.934-.934L7.067 8 3.333 4.267l.934-.934L8 7.067l3.733-3.734.934.934L8.934 8l3.733 3.733-.934.934L8 8.933l-3.733 3.734Z" fill="currentColor"/>
+                </svg>
+              </button>
+            }
           </div>
 
-          <!-- The button is on the right side of the autocomplete. Disabled until an organization has been selected -->
-          <app-secondary-button
-                  [content]="select_text"
-                  [disabled]="!selectedTarget() || processingOrgNodeId() !== undefined"
-                  (click)="selectedTarget() && confirmGrant(selectedTarget(), grantConsentTemplate)"
-          ></app-secondary-button>
+          <ng-template ngComboboxPopupContainer>
+            <ng-template
+                    [cdkConnectedOverlay]="{origin, usePopover: 'inline', matchWidth: true}"
+                    [cdkConnectedOverlayOpen]="true"
+            >
+              <div class="consent-autocomplete-popup">
+                <div ngListbox [multi]="false" [values]="selectedOrgNodeIds()" (valuesChange)="onTargetSelected($event)">
+                  @for (target of filteredTargets(); track target.orgNodeId) {
+                    <div ngOption [value]="target.orgNodeId" [label]="localize(target.consentController?.organizationName)">
+                      <span>{{ localize(target.consentController?.organizationName) }}</span>
+                    </div>
+                  } @empty {
+                    <div class="consent-autocomplete-empty">{{ concent_management_no_search_results }}</div>
+                  }
+                </div>
+              </div>
+            </ng-template>
+          </ng-template>
         </div>
-      }
+
+        <!-- The button is on the right side of the autocomplete. Disabled until an organization has been selected -->
+        <app-secondary-button
+                [content]="select_text"
+                [disabled]="!selectedTarget() || processingOrgNodeId() !== undefined"
+                (click)="selectedTarget() && confirmGrant(selectedTarget(), grantConsentTemplate)"
+        ></app-secondary-button>
+      </div>
     } @else {
       <!-- The data is loading -->
       <div class="d-flex flex-column align-items-center py-4">
