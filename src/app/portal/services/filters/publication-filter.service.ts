@@ -518,7 +518,8 @@ export class PublicationFilterService {
 
   juFoCode(data) {
     const staticData = this.staticDataService.juFoCode;
-    const result = data.map(
+    // Level 3 is not shown in the filter
+    const result = data.filter((item) => item.key !== '3').map(
       (item) =>
         (item = {
           // label: staticData.find(code => code.key === item.key) ? staticData.find(code => code.key === item.key).label : '',
