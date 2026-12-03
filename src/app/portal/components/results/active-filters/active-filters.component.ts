@@ -502,8 +502,15 @@ export class ActiveFiltersComponent
 
               if (val.category === 'okmDataCollection') {
                 this.activeFilters.find(
-                  (item) => item.category === 'okmDataCollection'
-                ).translation = $localize`:@@okmDataCollectionShort:Kuuluu OKM:n tiedonkeruuseen`;
+                  (item) =>
+                    item.category === 'okmDataCollection' &&
+                    item.value === val.value
+                ).translation =
+                  $localize`:@@okmDataCollectionShort:Kuuluu OKM:n tiedonkeruuseen` +
+                  ': ' +
+                  (val.value === 'false'
+                    ? $localize`:@@no:Ei`
+                    : $localize`:@@yes:Kyllä`);
               }
 
               // Infrastructure participating organization names
