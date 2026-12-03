@@ -719,106 +719,153 @@ Copyright 2019 Ministry of Education and Culture, Finland
         }
         <!-- Items with single checkbox -->
         @for (item of currentSingleFilter; track item) {
-          <div class="single-checkbox">
-            <div class="row single">
-              <div class="col">
-                @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
-                  <div
-                          class="row"
-                          (click)="
-                selectionChange(
-                  item.field,
-                  responseData.aggregations[item?.field]?.buckets[0]
-                    .key_as_string
-                    ? responseData.aggregations[item?.field]?.buckets[0]
-                        .key_as_string
-                    : responseData.aggregations[item?.field]?.buckets[0].key
-                )
-              "
-                          (keydown.enter)="
-                selectionChange(
-                  item.field,
-                  responseData.aggregations[item?.field]?.buckets[0]
-                    .key_as_string
-                    ? responseData.aggregations[item?.field]?.buckets[0]
-                        .key_as_string
-                    : responseData.aggregations[item?.field]?.buckets[0].key
-                )
-              "
-                  >
+          @if (item.field === 'okmDataCollection') {
+            <!-- Two checkboxes. Both or none selected shows all -->
+            <div class="single-checkbox">
+              <div class="row single">
+                <div class="col">
+                  <div class="row">
                     <div class="col">
                       <span class="panel-title pe-2">{{ item?.label }}</span>
                       @if (item.tooltip) {
-                        <ng-template #tooltipTemplate6>
+                        <ng-template #okmTooltipTemplate>
                           <div [innerHtml]="item.tooltip"></div>
                         </ng-template>
-                        <span
-                                [tooltip]="tooltipTemplate6"
-                                tabindex="0"
-                                placement="top"
-                                #elem
-                        >
-                                                          <app-svg-sprites [iconName]="'info'"
-                                                                           cssClass="info-icon filters-icon"></app-svg-sprites>
-                                                        </span>
-                      }
-                    </div>
-                    <!-- <div class="col-1 px-0 text-end" *ngIf="!filter?.hideInfo">
-                    <ng-template #tooltipTemplate><div [innerHtml]="item?.tooltip"></div></ng-template>
-                    <fa-icon tabindex="0" [tooltip]="tooltipTemplate" placement="right" class="info-icon" icon="info-circle"></fa-icon>
-                  </div> -->
-                  </div>
-                }
-
-                @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
-                  <div
-                          class="row slider d-flex justify-content-between"
-                  >
-                    <div class="col col-2">
-                      <mat-slide-toggle
-                              class="slider"
-                              [checked]="
-                    (activeFilters ? activeFilters[item?.field]?.length : 0) > 0
-                  "
-                              (change)="
-                    selectionChange(
-                      item.field,
-                      responseData.aggregations[item?.field]?.buckets[0]
-                        .key_as_string
-                        ? responseData.aggregations[item?.field]?.buckets[0]
-                            .key_as_string
-                        : responseData.aggregations[item?.field]?.buckets[0].key
-                    )
-                  "
-                              (keydown.enter)="
-                    selectionChange(
-                      item.field,
-                      responseData.aggregations[item?.field]?.buckets[0]
-                        .key_as_string
-                        ? responseData.aggregations[item?.field]?.buckets[0]
-                            .key_as_string
-                        : responseData.aggregations[item?.field]?.buckets[0].key
-                    )
-                  "
-                      >
-                      </mat-slide-toggle>
-                    </div>
-                    <div class="col col-3 count align-self-center">
-                      @if (responseData.aggregations[item.field].buckets) {
-                        <span
-                                class="amount"
-                        >{{
-                            responseData.aggregations[item.field]?.buckets[0]?.doc_count
-                              | thousandSeparator
-                          }}</span
-                        >
+                        <span [tooltip]="okmTooltipTemplate" tabindex="0" placement="top">
+                          <app-svg-sprites [iconName]="'info'" cssClass="info-icon filters-icon"></app-svg-sprites>
+                        </span>
                       }
                     </div>
                   </div>
-                }
+                  @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
+                    <mat-selection-list [attr.aria-label]="item.label">
+                      @for (option of responseData.aggregations[item.field].buckets; track option.key) {
+                        <mat-list-option disableRipple
+                                         checkboxPosition="before"
+                                         (click)="selectionChange(item.field, option.key)"
+                                         (keydown.enter)="selectionChange(item.field, option.key)"
+                                         (keydown.space)="selectionChange(item.field, option.key)"
+                                         [value]="option.key"
+                                         [selected]="(activeFilters[item.field] | convertToArray)?.indexOf(option.key) > -1"
+                                         [id]="item.field + option.key | replaceSpace"
+                        >
+                          <div class="row d-flex justify-content-between">
+                            <div class="col-9">
+                              <span class="label">{{ option.label }}</span>
+                            </div>
+                            <div class="col-3 count align-self-center">
+                              <span class="amount" [innerHtml]="option.doc_count | thousandSeparator"></span>
+                            </div>
+                          </div>
+                        </mat-list-option>
+                      }
+                    </mat-selection-list>
+                  }
+                </div>
               </div>
             </div>
-          </div>
+          } @else {
+            <div class="single-checkbox">
+              <div class="row single">
+                <div class="col">
+                  @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
+                    <div
+                            class="row"
+                            (click)="
+                  selectionChange(
+                    item.field,
+                    responseData.aggregations[item?.field]?.buckets[0]
+                      .key_as_string
+                      ? responseData.aggregations[item?.field]?.buckets[0]
+                          .key_as_string
+                      : responseData.aggregations[item?.field]?.buckets[0].key
+                  )
+                "
+                            (keydown.enter)="
+                  selectionChange(
+                    item.field,
+                    responseData.aggregations[item?.field]?.buckets[0]
+                      .key_as_string
+                      ? responseData.aggregations[item?.field]?.buckets[0]
+                          .key_as_string
+                      : responseData.aggregations[item?.field]?.buckets[0].key
+                  )
+                "
+                    >
+                      <div class="col">
+                        <span class="panel-title pe-2">{{ item?.label }}</span>
+                        @if (item.tooltip) {
+                          <ng-template #tooltipTemplate6>
+                            <div [innerHtml]="item.tooltip"></div>
+                          </ng-template>
+                          <span
+                                  [tooltip]="tooltipTemplate6"
+                                  tabindex="0"
+                                  placement="top"
+                                  #elem
+                          >
+                                                            <app-svg-sprites [iconName]="'info'"
+                                                                             cssClass="info-icon filters-icon"></app-svg-sprites>
+                                                          </span>
+                        }
+                      </div>
+                      <!-- <div class="col-1 px-0 text-end" *ngIf="!filter?.hideInfo">
+                      <ng-template #tooltipTemplate><div [innerHtml]="item?.tooltip"></div></ng-template>
+                      <fa-icon tabindex="0" [tooltip]="tooltipTemplate" placement="right" class="info-icon" icon="info-circle"></fa-icon>
+                    </div> -->
+                    </div>
+                  }
+
+                  @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
+                    <div
+                            class="row slider d-flex justify-content-between"
+                    >
+                      <div class="col col-2">
+                        <mat-slide-toggle
+                                class="slider"
+                                [checked]="
+                      (activeFilters ? activeFilters[item?.field]?.length : 0) > 0
+                    "
+                                (change)="
+                      selectionChange(
+                        item.field,
+                        responseData.aggregations[item?.field]?.buckets[0]
+                          .key_as_string
+                          ? responseData.aggregations[item?.field]?.buckets[0]
+                              .key_as_string
+                          : responseData.aggregations[item?.field]?.buckets[0].key
+                      )
+                    "
+                                (keydown.enter)="
+                      selectionChange(
+                        item.field,
+                        responseData.aggregations[item?.field]?.buckets[0]
+                          .key_as_string
+                          ? responseData.aggregations[item?.field]?.buckets[0]
+                              .key_as_string
+                          : responseData.aggregations[item?.field]?.buckets[0].key
+                      )
+                    "
+                        >
+                        </mat-slide-toggle>
+                      </div>
+                      <div class="col col-3 count align-self-center">
+                        @if (responseData.aggregations[item.field].buckets) {
+                          <span
+                                  class="amount"
+                          >{{
+                              responseData.aggregations[item.field]?.buckets[0]?.doc_count
+                                | thousandSeparator
+                            }}</span
+                          >
+                        }
+                      </div>
+                    </div>
+                  }
+                </div>
+              </div>
+            </div>
+          }
         }
       </div>
     </div>

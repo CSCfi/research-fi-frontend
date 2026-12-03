@@ -93,7 +93,7 @@ export class FilterService {
   internationalCollaborationFilter: {
     term: { internationalCollaboration: string | undefined };
   };
-  okmDataCollectionFilter: string[];
+  okmDataCollectionFilter: any[];
   coPublicationFilter: string[];
   sectorFilter: string[];
   topicFilterFundings: string[];
@@ -908,14 +908,19 @@ export class FilterService {
     }
   }
 
+  // Values are 'true' (status code 1, 2 or 9, belongs to the data collection) and 'false' (status code 3). Both or none shows all
   filterByOkmDataCollection(status: any) {
-    const res = [];
-    if (status.length > 0 && JSON.parse(status)) {
-      ['1', '2', '9'].forEach((n) =>
-        res.push({ term: { 'publicationStatusCode.keyword': n } })
-      );
+    // A single status value arrives as a string, while several arrive as an array. Wrap it in an array and flatten one level
+    const values = [status].flat().filter((x) => x).map(String);
+    const belongs = values.includes('true');
+    const notBelongs = values.includes('false');
+    if (belongs === notBelongs) {
+      return [];
     }
-    return res;
+    if (belongs) {
+      return ['1', '2', '9'].map((n) => ({ term: { 'publicationStatusCode.keyword': n } }));
+    }
+    return [{ term: { 'publicationStatusCode.keyword': '3' } }];
   }
 
   // Fundings
