@@ -722,46 +722,49 @@ Copyright 2019 Ministry of Education and Culture, Finland
           @if (item.field === 'okmDataCollection') {
             <!-- Two checkboxes. Both or none selected shows all -->
             <div class="single-checkbox">
-              <div class="row single">
-                <div class="col">
-                  <div class="row">
-                    <div class="col">
-                      <span class="panel-title pe-2">{{ item?.label }}</span>
-                      @if (item.tooltip) {
-                        <ng-template #okmTooltipTemplate>
-                          <div [innerHtml]="item.tooltip"></div>
-                        </ng-template>
-                        <span [tooltip]="okmTooltipTemplate" tabindex="0" placement="top">
-                          <app-svg-sprites [iconName]="'info'" cssClass="info-icon filters-icon"></app-svg-sprites>
-                        </span>
-                      }
+              <div class="single-checkbox-group">
+                <!-- Title and options share the same box. Only the title has the padding of the single filters -->
+                <div class="row single">
+                  <div class="col">
+                    <div class="row">
+                      <div class="col">
+                        <span class="panel-title pe-2">{{ item?.label }}</span>
+                        @if (item.tooltip) {
+                          <ng-template #okmTooltipTemplate>
+                            <div [innerHtml]="item.tooltip"></div>
+                          </ng-template>
+                          <span [tooltip]="okmTooltipTemplate" tabindex="0" placement="top">
+                            <app-svg-sprites [iconName]="'info'" cssClass="info-icon filters-icon"></app-svg-sprites>
+                          </span>
+                        }
+                      </div>
                     </div>
                   </div>
-                  @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
-                    <mat-selection-list [attr.aria-label]="item.label">
-                      @for (option of responseData.aggregations[item.field].buckets; track option.key) {
-                        <mat-list-option disableRipple
-                                         checkboxPosition="before"
-                                         (click)="selectionChange(item.field, option.key)"
-                                         (keydown.enter)="selectionChange(item.field, option.key)"
-                                         (keydown.space)="selectionChange(item.field, option.key)"
-                                         [value]="option.key"
-                                         [selected]="(activeFilters[item.field] | convertToArray)?.indexOf(option.key) > -1"
-                                         [id]="item.field + option.key | replaceSpace"
-                        >
-                          <div class="row d-flex justify-content-between">
-                            <div class="col-9">
-                              <span class="label">{{ option.label }}</span>
-                            </div>
-                            <div class="col-3 count align-self-center">
-                              <span class="amount" [innerHtml]="option.doc_count | thousandSeparator"></span>
-                            </div>
-                          </div>
-                        </mat-list-option>
-                      }
-                    </mat-selection-list>
-                  }
                 </div>
+                @if (responseData.aggregations[item.field]?.buckets?.length > 0) {
+                  <mat-selection-list [attr.aria-label]="item.label">
+                    @for (option of responseData.aggregations[item.field].buckets; track option.key) {
+                      <mat-list-option disableRipple
+                                       checkboxPosition="before"
+                                       (click)="selectionChange(item.field, option.key)"
+                                       (keydown.enter)="selectionChange(item.field, option.key)"
+                                       (keydown.space)="selectionChange(item.field, option.key)"
+                                       [value]="option.key"
+                                       [selected]="(activeFilters[item.field] | convertToArray)?.indexOf(option.key) > -1"
+                                       [id]="item.field + option.key | replaceSpace"
+                      >
+                        <div class="row d-flex justify-content-between">
+                          <div class="col-9">
+                            <span class="label">{{ option.label }}</span>
+                          </div>
+                          <div class="col-3 count align-self-center">
+                            <span class="amount" [innerHtml]="option.doc_count | thousandSeparator"></span>
+                          </div>
+                        </div>
+                      </mat-list-option>
+                    }
+                  </mat-selection-list>
+                }
               </div>
             </div>
           } @else {
