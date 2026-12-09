@@ -5,9 +5,11 @@
 //  :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 //  :license: MIT
 
-import { NgModule } from '@angular/core';
-import { Routes, RouterModule } from '@angular/router';
+import { inject, NgModule, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { Routes, RouterModule, UrlMatcher } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
+import { ServerPlaceholderSpinnerComponent } from './components/server-placeholder-spinner/server-placeholder-spinner.component';
 import { ServiceDeploymentComponent } from './components/service-deployment/service-deployment.component';
 import { CancelDeploymentComponent } from './components/service-deployment/cancel-deployment/cancel-deployment.component';
 import { RedirectComponent } from './components/redirect/redirect.component';
@@ -21,7 +23,15 @@ import { MyDataTerms } from './components/mydata-terms/mydata-terms.component';
 import { AccountSettingsComponent } from '@mydata/components/account-settings/account-settings.component';
 import { CvToolComponent } from '@mydata/components/cv-tool/cv-tool.component';
 
+// The pages under the profile need the user to be logged in. Show placeholder spinner when route is refreshed
+const profilePagesMatcher: UrlMatcher = (segments) => (segments[0]?.path === 'profile' ? { consumed: segments } : null);
+
 const routes: Routes = [
+  {
+    matcher: profilePagesMatcher,
+    canMatch: [() => !isPlatformBrowser(inject(PLATFORM_ID))],
+    component: ServerPlaceholderSpinnerComponent,
+  },
   {
     path: '',
     pathMatch: 'full',
