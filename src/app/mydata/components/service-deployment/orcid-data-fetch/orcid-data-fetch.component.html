@@ -1,24 +1,20 @@
-<div class="row pb-3 d-flex justify-content-center">
-  <div class="g-0">
-    <p>{{orcidDataFetchInfo1}}</p>
-    <p>{{orcidDataFetchInfo2}}</p>
-    <p class="fw-bold">{{orcidDataFetchInfo3}}</p>
-    <p>{{orcidDataFetchInfo4}}
-    </p>
-  </div>
-</div>
+<h2 class="step-title">{{ create_profile_step3_title }}</h2>
+<p>{{ create_profile_step3_text1 }}</p>
+<p>{{ create_profile_step3_text2 }}</p>
 
-<div class="row d-flex justify-content-center">
-  <div class="g-0">
-    <app-primary-action-button
-      i18n-content="@@importMyOrcidData"
-      content="Tuo Orcid-tietoni"
-      (click)="fetchOrcidData()"
-      [big]="true"
-      [px0]="true"
-      >
-    </app-primary-action-button>
-  </div>
+<!-- The cancel button comes from the parent, on the left side of the action button -->
+<div class="step-actions">
+  <ng-content></ng-content>
+  <app-primary-action-button
+    [content]="create_profile_step3_button_text"
+    (click)="fetchOrcidData()"
+    [disabled]="disabled"
+    [svgSymbolName]="'chevron-right'"
+    [svgCssClass]="'chevron-right-button-icon'"
+    [iconAfter]="true"
+    [big]="true"
+  >
+  </app-primary-action-button>
 </div>
 
 <!-- Data fetching indicator -->

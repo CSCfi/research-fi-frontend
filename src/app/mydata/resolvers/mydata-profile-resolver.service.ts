@@ -32,6 +32,11 @@ export class MyDataProfileResolverService implements OnDestroy {
     const storedProfileData = this.profileService.currentProfileData;
 
     if (!storedProfileData) {
+      // A user who has not linked ORCID has no profile yet, so registration is started instead of showing an error
+      if (!(await this.profileService.hasOrcid())) {
+        this.router.navigate(['/mydata/service-deployment']);
+        return null;
+      }
       return new Promise((resolve) => {
         this.profileService
           .fetchProfileDataFromBackend()
@@ -52,7 +57,7 @@ export class MyDataProfileResolverService implements OnDestroy {
               console.error('error in fetching profile data', err);
               if (err?.error?.reason === 'profile not found') {
                 this.router.navigate(['/mydata/service-deployment'], {
-                  queryParams: { step: 4 }
+                  queryParams: { step: 3 }
                 });
               }
             });

@@ -32,6 +32,7 @@ const routes: Routes = [
     pathMatch: 'full',
     component: ServiceDeploymentComponent,
     canActivate: [AuthGuard],
+    // CMS content of the terms and the processing of personal data dialogs
     resolve: {
       pages: PageResolverService,
     },
