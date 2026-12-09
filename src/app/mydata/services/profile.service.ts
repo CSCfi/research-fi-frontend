@@ -87,6 +87,12 @@ export class ProfileService {
     });
   }
 
+  // True when the ID token has the ORCID. Users without it can't have a profile, and the API calls would show an error
+  async hasOrcid(): Promise<boolean> {
+    const token = await firstValueFrom(this.oidcSecurityService.getPayloadFromIdToken());
+    return !!token?.orcid;
+  }
+
   handleOrcidNotLinked() {
     return this.setErrorMessage(
       'ORCID-tiliä ei ole linkitetty. Toiminto ei ole sallittu.'

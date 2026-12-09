@@ -21,6 +21,8 @@ import { PrimaryActionButtonComponent } from '../../../../shared/components/butt
 export class OrcidDataFetchComponent implements OnInit, OnDestroy {
   @Input() userData: any;
   @Input() orcid: string;
+  // The terms of use and the privacy policy must be approved before the profile is created
+  @Input() disabled = false;
 
   configLoading = true;
   loading = false;
@@ -37,10 +39,10 @@ export class OrcidDataFetchComponent implements OnInit, OnDestroy {
   ngOnInit(): void {}
 
   orcidDataFetchWaitingText = $localize`:@@orcidDataFetchWaitingText:Tietoja tuodaan, odota hetki...`;
-  orcidDataFetchInfo1 = $localize`:@@orcidDataFetchInfo1:Tutkijan profiilipalvelun käyttöönotto edellyttää, että ORCID -palveluun tallentamasi julkiset tiedot tallennetaan profiilipalveluun.`;
-  orcidDataFetchInfo2 = $localize`:@@orcidDataFetchInfo2:Valitsemalla “Tuo ORCID-tietoni” annat luvan ORCID:iin tallentamiesi julkisten tietojesi tallentamiseen Tutkijan profiilipalveluun.`;
-  orcidDataFetchInfo3 = $localize`:@@orcidDataFetchInfo3:Tässä vaiheessa emme vielä julkaise profiiliasi.`;
-  orcidDataFetchInfo4 = $localize`:@@orcidDataFetchInfo4:Voit hallinnoida tietojesi julkisuutta seuraavaksi aukeavassa profiilieditorissa.`;
+  create_profile_step3_title = $localize`:@@create_profile_step3_title:Tuo tiedot ORCID-palvelusta ja luo profiili`;
+  create_profile_step3_text1 = $localize`:@@create_profile_step3_text1:ORCID kirjautuminen onnistui.`;
+  create_profile_step3_text2 = $localize`:@@create_profile_step3_text2:Seuraavassa näkymässä voit valita tiedot, jotka haluat osaksi profiiliasi. Voit esikatsella tietoja ennen julkaisua.`;
+  create_profile_step3_button_text = $localize`:@@create_profile_step3_button_text:Tuo tiedot ja luo profiili`;
 
 
   // Create profile when proceeding from step 4. Get ORCID data after profile creation
@@ -57,6 +59,9 @@ export class OrcidDataFetchComponent implements OnInit, OnDestroy {
   }
 
   async fetchOrcidData() {
+    if (this.disabled) {
+      return;
+    }
     if (!this.orcid) {
       this.profileService.handleOrcidNotLinked();
     } else {

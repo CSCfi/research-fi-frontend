@@ -118,7 +118,8 @@ export class OrcidAccoungLinkingService {
     // Keycloak base URL
     const keycloakUrl = authConfig.authority;
 
-    // Redirect URL
+    // Redirect URL. The identity provider is configured with this exact address, so it must stay as it is.
+    // The registration stepper shows the profile creation step for step 4.
     const redirectUrl =
       this.document.location.origin + '/mydata/service-deployment?step=4';
 

@@ -5,71 +5,76 @@ Copyright 2019 Ministry of Education and Culture, Finland
 
 <app-banner-divider></app-banner-divider>
 
-<main id="main-content" class="col col-lg-3 mx-auto">
-  @if (currentStep.loading) {
+<main id="main-content" class="col-12 col-lg-6 mx-auto px-3 pb-5">
+  @if (loading) {
     <mat-spinner
       class="mx-auto"
       [diameter]="80"
       i18n-aria-label="@@loading"
       aria-label="Ladataan"
     ></mat-spinner>
-  }
-
-  @if (!currentStep.loading) {
-    <div class="row pb-4 text-center">
-      <div class="col">
-        <span class="h4">{{ title }}</span>
-        <h1 class="h4 fw-bold mt-3">{{ currentStep.label }}</h1>
-      </div>
-      <!-- Icon -->
-      <div class="col-12 pt-3 h1 primary-color text-center">
-        <app-svg-sprites [iconName]="currentStep.icon" cssClass="deployment-step-icon"></app-svg-sprites>
-      </div>
-    </div>
-    <!-- Introduction step content -->
-    <div class="row pb-4 d-flex justify-content-center">
-      <div class="col">
-        @switch (step) {
-          <!-- Introduction -->
-          @case (1) {
-            <div class="pb-5" [innerHTML]="textContent"></div>
-            <app-primary-action-button
-              content="{{ openTermsAndProcessingPrinciples }}"
-              [big]="true"
-              (click)="changeStep(2)"
-              >
-            </app-primary-action-button>
-          }
-          <!-- Terms -->
-          @case (2) {
-            <app-service-terms></app-service-terms>
-          }
-          <!-- ORCID login -->
-          @case (3) {
-            <app-orcid-login></app-orcid-login>
-          }
-          <!-- ORCID data fetch -->
-          @case (4) {
-            <app-orcid-data-fetch
-              [orcid]="orcid"
-            ></app-orcid-data-fetch>
-          }
+  } @else {
+    <mat-stepper
+      class="registration-stepper"
+      orientation="horizontal"
+      labelPosition="bottom"
+      [linear]="true"
+      [selectedIndex]="step - 1"
+      (selectionChange)="onStepChange($event.selectedIndex)"
+    >
+      <!-- The current and the completed steps show the check mark icon of the sprites file, which is a full circle, and the steps that are not reached yet show a dot -->
+      <ng-template matStepperIcon="number" let-active="active">
+        @if (active) {
+          <app-svg-sprites [iconName]="'checked-button-icon-large'" cssClass="step-check-icon"></app-svg-sprites>
+        } @else {
+          <span class="step-dot"></span>
         }
-      </div>
-    </div>
-    <div class="row d-flex justify-content-center">
-      <div class="col">
-        <app-secondary-button
-          i18n-content="@@cancelDeployment"
-          content="Peruuta käyttöönotto"
-          routerLink="/mydata/cancel-deployment"
-          tabindex="-1"
-          [big]="true"
-        ></app-secondary-button>
-      </div>
-    </div>
+      </ng-template>
+      <ng-template matStepperIcon="edit">
+        <app-svg-sprites [iconName]="'checked-button-icon-large'" cssClass="step-check-icon"></app-svg-sprites>
+      </ng-template>
+      <!-- Terms -->
+      <mat-step [stepControl]="termsControl" [completed]="termsControl.valid">
+        <ng-template matStepLabel>{{ stepTitles[0] }}</ng-template>
+        <ng-template matStepContent>
+          <app-service-terms (accepted)="onTermsAccepted()">
+            <ng-container [ngTemplateOutlet]="cancelButton"></ng-container>
+          </app-service-terms>
+        </ng-template>
+      </mat-step>
+      <!-- ORCID login -->
+      <mat-step [stepControl]="orcidControl" [completed]="orcidControl.valid">
+        <ng-template matStepLabel>{{ stepTitles[1] }}</ng-template>
+        <ng-template matStepContent>
+          <app-orcid-login [disabled]="!termsControl.valid">
+            <ng-container [ngTemplateOutlet]="cancelButton"></ng-container>
+          </app-orcid-login>
+        </ng-template>
+      </mat-step>
+      <!-- ORCID data fetch and profile creation -->
+      <mat-step>
+        <ng-template matStepLabel>{{ stepTitles[2] }}</ng-template>
+        <ng-template matStepContent>
+          <app-orcid-data-fetch [orcid]="orcid" [disabled]="!termsControl.valid">
+            <ng-container [ngTemplateOutlet]="cancelButton"></ng-container>
+          </app-orcid-data-fetch>
+        </ng-template>
+      </mat-step>
+    </mat-stepper>
+
+    <!-- Shown on the same row as the action button of every step -->
+    <ng-template #cancelButton>
+      <app-secondary-button
+        i18n-content="@@cancelDeployment"
+        content="Peruuta käyttöönotto"
+        routerLink="/mydata/cancel-deployment"
+        tabindex="-1"
+        [big]="true"
+      ></app-secondary-button>
+    </ng-template>
+
     <!-- ORCID info -->
-    @if (step === 4 && userData) {
+    @if (step === 3 && userData) {
       <div class="py-5">
         <div class="row justify-content-center">
           <div class="col-auto">

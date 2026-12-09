@@ -36,6 +36,14 @@ export class AuthGuard  {
   ): Observable<boolean> {
     // if (this.appSettingsService.myDataSettings.develop) return of(true);
     const handleUnauthorized = () => {
+      // The authentication state exists only in the browser, so the server can't tell if the user is logged in.
+      // Registration is rendered on the server as it is, the page does nothing there. A page that is left unrendered
+      // would not get the server configuration (transfer state), and a redirect here would send every page load,
+      // e.g. the return from ORCID, to the start page. The browser runs the guard again when the page has loaded.
+      if (!isPlatformBrowser(this.platformId) && route.routeConfig?.path === 'service-deployment') {
+        return true;
+      }
+
       // Partner links carry login=1 to skip the start page and go straight to login.
       // Browser only: authorize() and sessionStorage are not available during SSR.
       if (route.queryParams.login === '1' && isPlatformBrowser(this.platformId)) {
@@ -56,21 +64,8 @@ export class AuthGuard  {
     return this.oidcSecurityService.isAuthenticated().pipe(
       map((isAuthenticated) => {
 
-        // Handling for service deployment.
-        // Service deployment is divided into steps, current step number is in route query parameter 'step'.
-        if (route.routeConfig.path === 'service-deployment') {
-          const step = Number(route.queryParams.step);
-          if (step > 2 && !isAuthenticated) {
-            // Step 3 and onwards require authentication.
-            // Return the result so the route does not activate (and run resolvers) while unauthenticated.
-            return handleUnauthorized();
-          }
-          else {
-            // Steps until 2 should be accessible without authentication.
-            return true;
-          }
-        } else if (!isAuthenticated) {
-          // In all other cases authentication is required.
+        // Authentication is required everywhere in MyData, also in registration. It starts from Suomi.fi login
+        if (!isAuthenticated) {
           return handleUnauthorized();
         }
 

@@ -12,49 +12,35 @@
         <div class="row">
           <div class="col gx-0">
             <h2 class="intro-heading-wrap">
-              {{ landing_profile_heading }}
+              {{ create_profile_of_your_information_heading }}
             </h2>
             <p class="fw-bold intro-text-larger">
-              {{ landing_profile_body_text_bold }}
+              {{ create_profile_of_your_information_text }}
             </p>
           </div>
         </div>
 
         <div class="row d-flex py-2 justify-content-center justify-content-sm-start">
           <div class="col-12">
-
+            <p class="mb-2">{{ profile_tool_properties }}</p>
             <ul>
-              <li><span>{{ landing_profile_body_text_bullet_1 }}</span></li>
-              <li>{{ landing_profile_body_text_bullet_2 }}</li>
-              <li>{{ landing_profile_body_text_bullet_3 }}</li>
-              <li>{{ landing_profile_body_text_bullet_4 }}</li>
-              <li>{{ landing_profile_body_text_bullet_5 }}</li>
+              <li>{{ create_profile_bullet1 }}</li>
+              <li>{{ create_profile_bullet2 }}</li>
+              <li>{{ create_profile_bullet3 }}</li>
+              <li>{{ create_profile_bullet4 }}</li>
             </ul>
-
           </div>
 
-          <p class="gx-0 login-info-text">{{ landing_profile_body_text }}</p>
+          <p class="gx-0 login-info-text">{{ create_profile_login_info }}</p>
 
+          <!-- Login and registration both start from Suomi.fi authentication -->
           <div class="col-12 col-sm-12 pt-3 d-flex flex-row justify-content-start gx-0">
-
-            <div class="create-profile-button-margin">
-              <app-primary-action-button
-                      i18n-content="@@createProfile"
-                      content="Luo profiili"
-                      routerLink="service-deployment"
-                      tabindex="-1"
-              >
-              </app-primary-action-button>
-            </div>
-            <div class="">
-              <app-secondary-button
-                      i18n-content="@@logIn"
-                      content="Kirjaudu sisään"
-                      (click)="login()"
-              >
-              </app-secondary-button>
-            </div>
-
+            <app-primary-action-button
+                    [content]="continueWithSuomiFiLogin"
+                    (click)="login()"
+                    tabindex="-1"
+            >
+            </app-primary-action-button>
           </div>
         </div>
 
