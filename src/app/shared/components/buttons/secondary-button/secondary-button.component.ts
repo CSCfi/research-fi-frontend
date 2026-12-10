@@ -3,6 +3,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { MatRipple } from '@angular/material/core';
 import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.component';
 
 @Component({
@@ -13,6 +14,7 @@ import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.
     MatRipple,
     NgClass,
     MatIcon,
+    MatProgressSpinner,
     SvgSpritesComponent
 ]
 })
@@ -22,6 +24,8 @@ export class SecondaryButtonComponent implements OnInit {
   @Input() noSmIcon: boolean;
   @Input() content: string;
   @Input() disabled: boolean;
+  // Shows a spinner in place of the icon, e.g. while the button is disabled until something has been updated
+  @Input() loading: boolean;
   @Input() big: boolean;
   @Input() small: boolean;
   @Input() px0: boolean;

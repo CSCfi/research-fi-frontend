@@ -7,6 +7,22 @@
 
 .primary-action,
 .secondary-button {
+  // Spinner in place of the icon, it has the color of the button text
+  .button-spinner {
+    --mat-progress-spinner-active-indicator-color: currentColor;
+    --mdc-circular-progress-active-indicator-color: currentColor;
+    align-self: center;
+    flex-shrink: 0;
+
+    &.button-spinner-before {
+      margin-right: 8px;
+    }
+
+    &.button-spinner-after {
+      margin-left: 8px;
+    }
+  }
+
   &:active {
     box-shadow: 0 0 0 4px;
   }

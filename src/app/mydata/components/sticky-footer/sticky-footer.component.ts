@@ -47,7 +47,7 @@ export class StickyFooterComponent implements OnInit, OnDestroy {
   automaticPublishing$: any;
   orcid: string;
 
-  // The public profile is found from the portal. Right after the first publishing it is not, but the profile is published
+  // There is a delay after published profile gets saved to back end. Wait for data update and show spinner and disabled button for the first publish
   hasPublicProfile = this.draftService.person$.pipe(map((person) => person != null));
   isProfilePublished = combineLatest([this.hasPublicProfile, this.draftService.publishedInSession$]).pipe(
     map(([hasPublicProfile, publishedInSession]) => hasPublicProfile || publishedInSession)
