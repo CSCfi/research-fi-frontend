@@ -19,7 +19,7 @@ import { FundingsService } from '@mydata/services/fundings.service';
 import { UtilityService } from '@shared/services/utility.service';
 import { SingleItemService } from '@portal/services/single-item.service';
 import { map, take, takeUntil } from 'rxjs/operators';
-import { BehaviorSubject, combineLatest, lastValueFrom, Observable, Subject, Subscription, timer } from 'rxjs';
+import { BehaviorSubject, combineLatest, firstValueFrom, lastValueFrom, Observable, Subject, Subscription, timer } from 'rxjs';
 import { Person } from '@portal/models/person/person.model';
 import { SnackbarService } from '@mydata/services/snackbar.service';
 import { cloneDeep } from 'lodash-es';
@@ -32,6 +32,10 @@ export class DraftService {
   orcid: string;
 
   person$ = new BehaviorSubject<Person>(null);
+  // True after the profile has been published in this session. The public profile is not found from the portal
+  // right after the first publishing, because the portal data updates with a delay, so person$ is still empty then
+  publishedInSession$ = new BehaviorSubject<boolean>(false);
+  private pollingPerson = false;
   public dataHasBeenReset = new BehaviorSubject<boolean>(false);
   publishingInProgress$ = new BehaviorSubject<boolean>(false);
 
@@ -377,6 +381,37 @@ export class DraftService {
     }
   }
 
+  /*
+   * The public profile can't be found from the portal right after the first publishing, because the portal data
+   * updates with a delay of a few minutes. Poll until it is found, so that the link to it can be activated.
+   * Nothing is polled when the person is already known, e.g. when the profile has been published before.
+   */
+  private async pollPersonIsAvailable() {
+    if (this.person$.value || this.pollingPerson || !this.orcid) {
+      return;
+    }
+    this.pollingPerson = true;
+    const delays = [1000, 3000, 5000, 8000, 13000, 21000];
+    try {
+      for (const delay of delays) {
+        await lastValueFrom(timer(delay));
+        try {
+          const search = await firstValueFrom(this.singleItemService.getSinglePerson(this.orcid));
+          const person = search?.persons?.[0] as Person;
+          if (person != null) {
+            this.person$.next(person);
+            return;
+          }
+        } catch (error) {
+          // Failed request is not final, try again on the next round
+          console.error('Error polling person', error);
+        }
+      }
+    } finally {
+      this.pollingPerson = false;
+    }
+  }
+
   private async setProfileVisible() {
     await this.profileService.showProfile();
   }
@@ -530,6 +565,9 @@ export class DraftService {
         this.clearDraftData();
         this.updatePerson();
         await this.setProfileVisible();
+        this.publishedInSession$.next(true);
+        // Not awaited, the publishing doesn't wait for the portal
+        void this.pollPersonIsAvailable();
         this.publishingInProgress$.next(false);
         // Show success snackbar and update profile data, when data has been updated in back end
         await this.pollProfileDataIsUpdated();
