@@ -72,25 +72,5 @@ Copyright 2019 Ministry of Education and Culture, Finland
         [big]="true"
       ></app-secondary-button>
     </ng-template>
-
-    <!-- ORCID info -->
-    @if (step === 3 && userData) {
-      <div class="py-5">
-        <div class="row justify-content-center">
-          <div class="col-auto">
-            <a [href]="'https://orcid.org/' + userData.orcid" target="_blank">
-              <app-orcid></app-orcid>
-              <span class="ps-1 text-underline">{{ userData.orcid }}</span>
-              <app-svg-sprites [iconName]="'open_in_new'" cssClass="open_in_new-icon"></app-svg-sprites>
-            </a>
-          </div>
-        </div>
-        <div class="row justify-content-center">
-          <div class="col-auto">
-            {{ userData.name }}
-          </div>
-        </div>
-      </div>
-    }
   }
 </main>

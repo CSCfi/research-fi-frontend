@@ -7,7 +7,6 @@ import { ProfileService } from '@mydata/services/profile.service';
 import { UtilityService } from '@shared/services/utility.service';
 import { Subscription, firstValueFrom } from 'rxjs';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { OrcidComponent } from '../../../shared/components/orcid/orcid.component';
 import { SecondaryButtonComponent } from '../../../shared/components/buttons/secondary-button/secondary-button.component';
 import { OrcidDataFetchComponent } from './orcid-data-fetch/orcid-data-fetch.component';
 import { OrcidLoginComponent } from './orcid-login/orcid-login.component';
@@ -40,7 +39,6 @@ import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.
     OrcidDataFetchComponent,
     SecondaryButtonComponent,
     RouterLink,
-    OrcidComponent,
     BannerDividerComponent,
     SvgSpritesComponent
 ]
@@ -61,11 +59,9 @@ export class ServiceDeploymentComponent implements OnInit, OnDestroy {
 
   step = 1;
   loading = true;
-  userData: any;
   orcid: string;
 
   queryParamsSub: Subscription;
-  userDataSub: Subscription;
 
   private profileChecked = false;
 
@@ -87,10 +83,6 @@ export class ServiceDeploymentComponent implements OnInit, OnDestroy {
     if (!isPlatformBrowser(this.platformId)) {
       return;
     }
-
-    this.userDataSub = this.profileService.userData.subscribe((userData) => {
-      this.userData = userData;
-    });
 
     this.queryParamsSub = this.route.queryParams.subscribe((params) => {
       this.showStep(Number(params.step) || 1);
@@ -187,6 +179,5 @@ export class ServiceDeploymentComponent implements OnInit, OnDestroy {
 
   ngOnDestroy(): void {
     this.queryParamsSub?.unsubscribe();
-    this.userDataSub?.unsubscribe();
   }
 }

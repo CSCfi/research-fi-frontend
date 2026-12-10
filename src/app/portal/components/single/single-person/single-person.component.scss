@@ -6,6 +6,13 @@
 // :license: MIT
 
 
+:host {
+  // Fills the height of the main layout area, so the background doesn't end when the content is short
+  display: block;
+  flex: 1 0 auto;
+  background: var(--purple-light-bg, #F7F7FB);
+}
+
 .page-wrapper {
   background: #F7F7FB;
   height: 100%;
