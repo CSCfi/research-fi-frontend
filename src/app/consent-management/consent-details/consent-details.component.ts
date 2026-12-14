@@ -21,8 +21,8 @@ export class ConsentDetailsComponent {
   concent_management_can = $localize`:@@concent_management_can:voi`;
   concent_management_accordion_s1_bullet1 = $localize`:@@concent_management_accordion_s1_bullet1:Hakea ORCID-tunnisteesi`;
   concent_management_accordion_s1_bullet2 = $localize`:@@concent_management_accordion_s1_bullet2:Hakea yhteystietosi, affiliaatiosi sekä tiedot koulutuksesta`;
-  concent_management_accordion_s1_bullet3 = $localize`:@@concent_management_accordion_s1_bullet3:Hakea tiedot tuotoksistasi (esim. julkaisut), aktiviteeteista sekä rahoituspäätöksistä  `;
-  concent_management_accordion_s2_heading = $localize`:@@concent_management_accordion_s2_heading:Organisaatio käyttää tietoja omien tietosuojakäytäntöjensä mukaisesti ja seuraavaan käyttötarkoitukseen `;
+  concent_management_accordion_s1_bullet3 = $localize`:@@concent_management_accordion_s1_bullet3:Hakea tiedot tuotoksistasi (esim. julkaisut), aktiviteeteista sekä rahoituspäätöksistä`;
+  concent_management_accordion_s2_heading = $localize`:@@concent_management_accordion_s2_heading:Organisaatio käyttää tietoja omien tietosuojakäytäntöjensä mukaisesti ja seuraaviin käyttötarkoituksiin`;
 
   // Picks the text in the current ui locale, falls back to other languages
   localize(text: ConsentLocalizedText): string {

@@ -30,7 +30,7 @@ export class ServiceTermsComponent implements OnInit {
 
   terms_of_use_title = $localize`:@@terms_of_use_title:Hyväksy käyttöehdot`;
   terms_of_use_text1 = $localize`:@@terms_of_use_text1:Sinulla ei ole vielä profiilia. Aloita profiilin luominen hyväksymällä palvelun käyttöehdot.`;
-  checkbox_text1 = $localize`:@@i_have_read_and_accepted_checkbox1_and_2_text1:Olen lukenut ja hyväksyny`;
+  checkbox_text1 = $localize`:@@i_have_read_and_accepted_checkbox1_and_2_text1:Olen lukenut ja hyväksynyt`;
   checkbox1_text2 = $localize`:@@i_have_read_and_accepted_checkbox1_text2:palvelun käyttöehdot`;
   checkbox2_text2 = $localize`:@@i_have_read_and_accepted_checkbox2_text2:henkilötietojen käsittelyn ehdot`;
   orcid_authetication_button_text = $localize`:@@orcid_authetication_button_text:ORCID-tunnistautuminen`;

@@ -46,7 +46,7 @@ import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.
 export class ServiceDeploymentComponent implements OnInit, OnDestroy {
   @ViewChild(MatStepper) stepper: MatStepper;
 
-  title = $localize`:@@serviceDeployment:Profiilityökalun käyttöönotto - Tutkijan tiedot`;
+  title = $localize`:@@serviceDeployment:Profiilityökalun käyttöönotto`;
   stepTitles = [
     $localize`:@@registration_stepper_step1_title:Käyttöehdot`,
     $localize`:@@registration_stepper_step2_title:ORCID`,

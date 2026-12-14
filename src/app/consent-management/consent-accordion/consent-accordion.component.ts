@@ -67,7 +67,7 @@ export class ConsentAccordionComponent {
   concent_management_state_cancelled = $localize`:@@concent_management_state_cancelled:Suostumus peruttu`;
   concent_management_state_ends_on = $localize`:@@concent_management_state_ends_on:Suostumus päättyy`;
   concent_management_cancel_concent = $localize`:@@concent_management_cancel_concent:Peruuta suostumus`;
-  concent_management_continue_concent = $localize`:@@concent_management_continue_concent:Jatka suostumusta`;
+  concent_management_continue_concent = $localize`:@@concent_management_continue_concent:Jatka suostumuksen voimassaoloa`;
 
   isActive(record: ConsentTarget): boolean {
     return isConsentActive(record.consent);
