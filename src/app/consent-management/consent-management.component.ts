@@ -12,12 +12,6 @@ import { ConsentService } from '@mydata/services/consent.service';
 import { ConsentLocalizedText, ConsentTarget, isConsentActive, parseConsentDate } from '@mydata/models/consent.model';
 import { ModelUtilsService } from '@shared/services/model-util.service';
 import { ErrorHandlerService } from '@shared/services/error-handler.service';
-import {
-  generateMockConsentHistory,
-  generateMockConsentTargets,
-  grantMockConsent,
-  withdrawMockConsent,
-} from './consent-mock-data';
 import { ConsentAccordionComponent } from './consent-accordion/consent-accordion.component';
 import { DialogComponent } from '@shared/components/dialog/dialog.component';
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -174,11 +168,6 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     return this.modelUtils.filterTranslationFromElement(text);
   }
 
-  private useMockData = false;
-  // Generated once, so the demo data stays the same when the lists are refreshed
-  private mockTargets: ConsentTarget[];
-  private mockHistory: ConsentTarget[];
-
   // The combobox returns the focus to the input after a selection. Without this the list would open again right away
   private selecting = false;
 
@@ -252,14 +241,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   async loadConsentData() {
     try {
-      let targets: ConsentTarget[];
-      let records: ConsentTarget[];
-      if (this.useMockData) {
-        targets = this.mockTargets ??= generateMockConsentTargets();
-        records = this.mockHistory ??= generateMockConsentHistory(targets);
-      } else {
-        [targets, records] = await Promise.all([this.consentService.getTargets(), this.consentService.getConsents()]);
-      }
+      const [targets, records] = await Promise.all([this.consentService.getTargets(), this.consentService.getConsents()]);
       this.consentRecords.set(this.sortRecords(records));
       // All targets from the back end are listed, also those the user has already given a consent to
       this.availableTargets.set(targets);
@@ -433,20 +415,12 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   async grantConsent(target: ConsentTarget): Promise<ActionResult> {
     return this.runAction(target, async () => {
-      if (this.useMockData) {
-        grantMockConsent(target.orgNodeId, this.mockTargets, this.mockHistory);
-        return;
-      }
       await this.consentService.grantConsent(target.orgNodeId);
     });
   }
 
   async withdrawConsent(target: ConsentTarget): Promise<ActionResult> {
     return this.runAction(target, async () => {
-      if (this.useMockData) {
-        withdrawMockConsent(target.orgNodeId, this.mockTargets, this.mockHistory);
-        return;
-      }
       await this.consentService.withdrawConsent(target.orgNodeId);
     });
   }
