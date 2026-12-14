@@ -1,8 +1,10 @@
-import { Component, computed, DOCUMENT, inject, OnDestroy, OnInit, PLATFORM_ID, signal, TemplateRef, viewChild } from '@angular/core';
+import { afterNextRender, Component, computed, DOCUMENT, ElementRef, inject, Injector, OnDestroy, OnInit, PLATFORM_ID, signal, TemplateRef, viewChild } from '@angular/core';
 import { DatePipe, isPlatformBrowser } from '@angular/common';
 import { Combobox, ComboboxInput, ComboboxPopupContainer } from '@angular/aria/combobox';
 import { MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { filter, take } from 'rxjs/operators';
 import { Listbox, Option } from '@angular/aria/listbox';
 import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { OverlayModule } from '@angular/cdk/overlay';
@@ -51,6 +53,9 @@ type ActionResult = 'success' | 'stale' | 'error' | 'busy';
 export class ConsentManagementComponent implements OnInit, OnDestroy {
   private document = inject(DOCUMENT);
   private platformId = inject(PLATFORM_ID);
+  private host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private injector = inject(Injector);
+  private router = inject(Router);
 
   // Consent history of the user, active and inactive records. One organization can have several records.
   consentRecords = signal<ConsentTarget[]>([]);
@@ -75,6 +80,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   // ROR identifier from the url. The organization is preselected in the autocomplete, when the first load is ready
   private preselectRorId: string | undefined;
+  private openedFromLink = false;
 
   // Where the user is sent back after giving a consent. Only a safe url is kept, see parseReturnUrl
   returnUrl: string | undefined;
@@ -132,7 +138,22 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     private route: ActivatedRoute,
     private appSettingsService: AppSettingsService,
     private snackbarService: SnackbarService
-  ) {}
+  ) {
+    // ScrollingService scrolls the page to the top after every navigation, which would override a scroll done
+    // before that. So the scroll is done after the navigation has ended, and after the scroll to the top.
+    // It is not waited for the data: when the link has an organization, a dialog opens after the data has loaded,
+    // and the dialog blocks scrolling of the page
+    this.router.events
+      .pipe(
+        filter((event) => event instanceof NavigationEnd),
+        take(1),
+        takeUntilDestroyed()
+      )
+      .subscribe(() =>
+        // The timeout is queued after the one of the scroll to the top, so it runs after it
+        afterNextRender(() => setTimeout(() => this.scrollIntoViewOnce()), { injector: this.injector })
+      );
+  }
 
   ngOnInit(): void {
     // Link parameters from a partner service, e.g. ?login=1&rorid=03vxy9y38&returnurl=<url encoded url>
@@ -140,6 +161,8 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     const params = this.route.snapshot.queryParamMap;
     this.preselectRorId = this.normalizeRor(params.get('rorid'));
     this.returnUrl = this.parseReturnUrl(params.get('returnurl'));
+    // The page was opened with a link of a partner service
+    this.openedFromLink = !!(this.preselectRorId || this.returnUrl);
     // The list is loaded only in the browser. The server has no session of the user, and with the demo data the
     // server and the browser would generate different lists, which breaks the hydration of the page after a reload.
     if (isPlatformBrowser(this.platformId)) {
@@ -276,6 +299,17 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     } finally {
       this.loading = false;
     }
+  }
+
+  // The consent management is far down in the account settings. When the page is opened with a link of a partner
+  // service, the section is scrolled to the center of the screen. The scrolling is immediate, so that it is done
+  // before a dialog that blocks scrolling can open
+  private scrollIntoViewOnce() {
+    if (!this.openedFromLink || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    this.openedFromLink = false;
+    this.host.nativeElement.scrollIntoView({ behavior: 'auto', block: 'center' });
   }
 
   // Withdrawing is confirmed in a dialog first
