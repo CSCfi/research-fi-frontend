@@ -89,6 +89,10 @@ export class DialogTemplateComponent
   }
 
   doAction(action: DialogAction) {
+    // E.g. while the request of the action is running
+    if (action.disabled) {
+      return;
+    }
     // Use case when button text content changes on button click, e.g. MyData patch preview
     if (action.labelToggle) {
       action.label = !this.displayExtraContent

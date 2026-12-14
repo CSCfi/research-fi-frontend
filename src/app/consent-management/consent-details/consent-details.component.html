@@ -1,0 +1,14 @@
+<div>{{ concent_management_by_your_cocent_text }} <span [class.fw-bold]="boldName()">{{ localize(target().consentController?.organizationName) }}</span> {{ concent_management_can }}:</div>
+<ul class="mt-2 mb-3">
+  <li>{{ concent_management_accordion_s1_bullet1 }}</li>
+  <li>{{ concent_management_accordion_s1_bullet2 }}</li>
+  <li>{{ concent_management_accordion_s1_bullet3 }}</li>
+</ul>
+@if (target().consentPurpose?.length > 0) {
+  <div>{{ concent_management_accordion_s2_heading }}</div>
+  <ul class="mt-2 mb-0">
+    @for (purpose of target().consentPurpose; track purpose.codeValue) {
+      <li>{{ localize(purpose.codeLabel) }}</li>
+    }
+  </ul>
+}

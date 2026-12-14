@@ -1337,6 +1337,9 @@
         "infraIsPartOfNumberSentenceStart": "Ingår i",
         "infraIsPartOfNumberSentenceEnd": "infrastrukturer",
         "infraHasPartNumberSentenceStart": "Innehåller",
-        "infraHasPartNumberSentenceEnd": "infrastrukturer"
+        "infraHasPartNumberSentenceEnd": "infrastrukturer",
+        "concent_management_code1": "Beredning och förifyllning av finansieringsansökningar",
+        "concent_management_code2": "Rapportering och uppföljning av beviljad finansiering",
+        "concent_management_code3": "Analys av sökt och beviljad finansiering"
     }
 }

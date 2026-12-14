@@ -28,6 +28,7 @@ import {
   BannerContent,
   GeneralInfoBannerComponent
 } from '@shared/components/general-info-banner/general-info-banner.component';
+import { ConsentManagementComponent } from '../../../consent-management/consent-management.component';
 
 @Component({
     selector: 'app-account-settings',
@@ -45,8 +46,9 @@ import {
     MydataSideNavigationComponent,
     StickyFooterComponent,
     AutomaticPublishingSettingsComponent,
-    GeneralInfoBannerComponent
-]
+    GeneralInfoBannerComponent,
+      ConsentManagementComponent
+    ]
 })
 export class AccountSettingsComponent implements OnInit {
   orcid: any;
@@ -173,6 +175,7 @@ export class AccountSettingsComponent implements OnInit {
   automaticPublsihingInfoTextBullet1 = $localize`:@@automaticPublsihingInfoTextBullet1:Tutkimustoiminnan kuvaus ja osa yhteystiedoista eivät kuulu automaattisen julkaisemisen piiriin.`;
   automaticPublsihingInfoTextBullet2 = $localize`:@@automaticPublsihingInfoTextBullet2:Katso tarkempi määrittely`;
   automaticPublsihingInfoTextBullet2Link = 'https://wiki.eduuni.fi/x/cbJqJ';
+  automaticPublsihingInfoTextBullet2Linkass = 'https://wiki.eduuni.fi/x/cbJqJ';
 
 
   // Orcid variables
