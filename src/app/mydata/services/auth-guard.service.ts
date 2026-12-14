@@ -63,9 +63,10 @@ export class AuthGuard  {
       return false;
     };
 
-    // Wait for the session to be restored from storage, otherwise a page reload looks like a logged out user
-    return this.authReadyService.checkAuth().pipe(
-      map(({ isAuthenticated }) => {
+    // Wait for the session to be restored from storage, otherwise a page reload looks like a logged out user.
+    // After that the current state is read, so the end of the session is noticed
+    return this.authReadyService.isAuthenticated().pipe(
+      map((isAuthenticated) => {
 
         // Authentication is required everywhere in MyData, also in registration. It starts from Suomi.fi login
         if (!isAuthenticated) {

@@ -465,7 +465,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   concent_management_cancelled_succesfully = $localize`:@@concent_management_cancelled_succesfully:Suostumus on peruutettu onnistuneesti`;
   concent_management_error_text_fetch = $localize`:@@concent_management_error_text_fetch:Virhe suostumustietojen hakemisessa`;
   concent_management_intro1_p1 = $localize`:@@concent_management_intro1_p1:Suostumuksellasi`;
-  research_fi = $localize`:@@footer.title.portal:Tiedejatutkimus.fi`;
+  research_fi = $localize`:@@footer.title.portal:Tiedejatutkimus.fi`.trim();
 
   concent_management_intro1_p2 = $localize`:@@concent_management_intro1_p2:-palvelun ulkopuoliset tahot voivat hakea profiiliisi tallennettuja ja julkaistuja tietoja omiin palveluihinsa. Voit peruuttaa suostumuksesi milloin tahansa. Peruuttaminen estää uusien tietojen luovuttamisen tämän suostumuksen perusteella, mutta ei vaikuta tietoihin, jotka on jo aiemmin siirretty toisen organisaation järjestelmiin.`;
   concent_management_give_concent_button = $localize`:@@concent_management_give_concent_button:Salli julkaisemiesi tietojesi luovuttaminen`;
