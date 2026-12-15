@@ -1394,6 +1394,7 @@
         "concent_management_new_concent": "Nytt samtycke",
         "concent_management_select_funder_name": "Välj finansiär",
         "concent_management_type_to_show_suggestions": "Skriv för att se förslag",
-        "concent_management_concent_already_exists": "Du har redan ett gällande samtycke med den valda organisationen"
+        "concent_management_concent_already_exists": "Du har redan ett gällande samtycke med den valda organisationen",
+        "profile_creation_wait_text": "Uppgifterna hämtas. Ett ögonblick..."
     }
 }

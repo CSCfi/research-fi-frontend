@@ -1396,6 +1396,7 @@
         "concent_management_new_concent": "New consent",
         "concent_management_select_funder_name": "Select the funder",
         "concent_management_type_to_show_suggestions": "Type to see suggestions",
-        "concent_management_concent_already_exists": "You already have an active consent with the selected organisation"
+        "concent_management_concent_already_exists": "You already have an active consent with the selected organisation",
+        "profile_creation_wait_text": "Importing data. Just a moment..."
     }
 }

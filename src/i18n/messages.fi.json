@@ -1420,6 +1420,7 @@
         "concent_management_new_concent": "Uusi suostumus",
         "concent_management_select_funder_name": "Valitse rahoittajan nimi",
         "concent_management_type_to_show_suggestions": "Kirjoita nähdäksesi ehdotuksia",
-        "concent_management_concent_already_exists": "Sinulla on jo voimassa oleva suostumus valitun organisaation kanssa"
+        "concent_management_concent_already_exists": "Sinulla on jo voimassa oleva suostumus valitun organisaation kanssa",
+        "profile_creation_wait_text": "Tietoja tuodaan. Pieni hetki..."
     }
 }
