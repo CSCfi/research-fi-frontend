@@ -38,7 +38,7 @@ export class OrcidDataFetchComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {}
 
-  orcidDataFetchWaitingText = $localize`:@@orcidDataFetchWaitingText:Tietoja tuodaan, odota hetki...`;
+  profileCreationWaitText = $localize`:@@profile_creation_wait_text:Tietoja tuodaan. Pieni hetki...`;
   create_profile_step3_title = $localize`:@@create_profile_step3_title:Tuo tiedot ORCID-palvelusta ja luo profiili`;
   create_profile_step3_text1 = $localize`:@@create_profile_step3_text1:ORCID kirjautuminen onnistui.`;
   create_profile_step3_text2 = $localize`:@@create_profile_step3_text2:Seuraavassa näkymässä voit valita tiedot, jotka haluat osaksi profiiliasi. Voit esikatsella tietoja ennen julkaisua.`;
