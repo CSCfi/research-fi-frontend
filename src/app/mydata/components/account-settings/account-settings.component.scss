@@ -5,7 +5,9 @@
   }
   .side-navigation-side-border {
     border-right: 2px solid #E8E8F3;
-    height: 100vh;
+    // At least the height of the window, and taller if the content is taller
+    height: auto;
+    min-height: 100vh;
   }
   .bordered-section {
     display: flex;
@@ -16,7 +18,8 @@
     min-height: 210px;
   }
   .button-row {
-    height: 57px;
+    // Grows if the button text goes to multiple lines, so the button stays inside the card
+    min-height: 57px;
   }
 
   img.orcid-icon {

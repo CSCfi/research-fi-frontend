@@ -3,6 +3,7 @@ import { Component, OnInit, Input, input } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { MatRipple } from '@angular/material/core';
 import { MatIcon } from '@angular/material/icon';
+import { MatProgressSpinner } from '@angular/material/progress-spinner';
 import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.component';
 
 @Component({
@@ -13,6 +14,7 @@ import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.
     MatRipple,
     NgClass,
     MatIcon,
+    MatProgressSpinner,
     SvgSpritesComponent
 ]
 })
@@ -21,6 +23,7 @@ export class PrimaryActionButtonComponent implements OnInit {
   @Input() noSmIcon: boolean;
   @Input() content: string;
   @Input() disabled: boolean;
+  @Input() loading: boolean;
   @Input() big: boolean;
   @Input() small: boolean;
   @Input() disabledRounded: boolean;

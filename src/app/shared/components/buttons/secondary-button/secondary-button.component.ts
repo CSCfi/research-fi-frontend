@@ -24,7 +24,6 @@ export class SecondaryButtonComponent implements OnInit {
   @Input() noSmIcon: boolean;
   @Input() content: string;
   @Input() disabled: boolean;
-  // Shows a spinner in place of the icon, e.g. while the button is disabled until something has been updated
   @Input() loading: boolean;
   @Input() big: boolean;
   @Input() small: boolean;

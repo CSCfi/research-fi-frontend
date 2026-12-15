@@ -11,6 +11,7 @@ import { ActivatedRouteSnapshot, RouterStateSnapshot, Router } from '@angular/ro
 import { of, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
+import { AuthReadyService } from './auth-ready.service';
 
 // Remove in production
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -25,6 +26,7 @@ export const RETURN_URL_KEY = 'mydataReturnUrl';
 export class AuthGuard  {
   constructor(
     private readonly oidcSecurityService: OidcSecurityService,
+    private authReadyService: AuthReadyService,
     private router: Router,
     private appSettingsService: AppSettingsService,
     @Inject(PLATFORM_ID) private platformId: object
@@ -61,7 +63,9 @@ export class AuthGuard  {
       return false;
     };
 
-    return this.oidcSecurityService.isAuthenticated().pipe(
+    // Wait for the session to be restored from storage, otherwise a page reload looks like a logged out user.
+    // After that the current state is read, so the end of the session is noticed
+    return this.authReadyService.isAuthenticated().pipe(
       map((isAuthenticated) => {
 
         // Authentication is required everywhere in MyData, also in registration. It starts from Suomi.fi login

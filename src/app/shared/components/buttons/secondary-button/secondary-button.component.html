@@ -11,7 +11,7 @@ Copyright 2019 Ministry of Education and Culture, Finland
   [class.icon-only]="iconOnly"
   [class.no-sm-icon]="noSmIcon"
   [class.px-0]="px0"
-  [disabled]="disabled"
+  [disabled]="disabled || loading"
   [attr.aria-busy]="loading || null"
   matRipple
   (focus)="handleFocus()"
