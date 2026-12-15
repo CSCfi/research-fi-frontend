@@ -3,6 +3,27 @@
     padding: 1rem;
   }
 
+  // The new modal has no dividers. The global styles give the actions a top border with !important
+  mat-dialog-actions {
+    border-top: none !important;
+    flex-direction: column-reverse;
+    align-items: center;
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+
+    @media (min-width: 576px) {
+      flex-direction: row;
+      justify-content: flex-end !important;
+
+      // The right side of the buttons is aligned with the close button of the heading. The row has the same padding
+      // as the heading (1rem), and the last button has the same padding as the close button column (0.5rem)
+      > .col-auto:last-child,
+      > .col:last-child .row > .col-auto:last-child {
+        padding-right: 0.5rem;
+      }
+    }
+  }
+
   .dialog-title {
     margin-bottom: 0;
     line-height: 1.5;

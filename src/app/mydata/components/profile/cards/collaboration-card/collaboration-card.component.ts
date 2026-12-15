@@ -53,7 +53,7 @@ export class CollaborationCardComponent implements OnInit, OnDestroy {
   hasCheckedOption: boolean = false;
 
   dialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'cancel' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'cancel' },
     { label: $localize`:@@continue:Jatka`, primary: true, method: 'save' },
   ];
   optionsToggled = [];

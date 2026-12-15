@@ -30,7 +30,7 @@
   </div>
   <!-- Close button -->
   <div
-    class="col-auto text-end ps-0 pe-2 mt-1 mt-sm-0 me-3 me-xl-0 align-self-sm-center order-2 order-sm-3"
+    class="col-auto text-end ps-0 pe-2 mt-1 mt-sm-0 align-self-sm-center order-2 order-sm-3"
     [class.d-lg-none]="data.hideClose"
     #closeButton
   >
@@ -47,7 +47,7 @@
 
 <mat-dialog-content [class.no-actions]="data.actions.length === 0">
   <div class="row">
-    <div class="col px-0 px-lg-3" [ngClass]="data.noPadding ? 'px-0' : 'py-3'">
+    <div class="col" [ngClass]="data.noPadding ? 'px-0 px-lg-3' : 'px-3 py-3'">
       <ng-container [ngTemplateOutlet]="data.template"></ng-container>
     </div>
 

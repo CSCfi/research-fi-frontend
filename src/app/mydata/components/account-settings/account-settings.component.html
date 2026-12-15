@@ -323,6 +323,7 @@
                               <!-- Dialog for delete profile loading indicator-->
                               @if (deleteProfileInProgress) {
                                 <app-dialog
+                                  [useNewTemplate]="true"
                                   [template]="deletingProfileTemplate"
                                   [small]="true"
                                   [disableClose]="disableDialogClose"
@@ -332,6 +333,7 @@
                               <!-- Dialog for hide profile loading indicator-->
                               @if (hideProfileInProgress) {
                                 <app-dialog
+                                  [useNewTemplate]="true"
                                   [template]="hidingProfileTemplate"
                                   [small]="true"
                                   [disableClose]="disableDialogClose"
@@ -341,6 +343,7 @@
                               <!-- Reusable dialog -->
                               @if (showDialog) {
                                 <app-dialog
+                                  [useNewTemplate]="true"
                                   [template]="dialogTemplate"
                                   [title]="dialogTitle"
                                   [extraContentTemplate]="dialogExtraContentTemplate"

@@ -158,7 +158,7 @@ export class CvToolComponent implements OnInit {
   }
 
   generateCvDialogActions: DialogAction[] = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: this.download_cv_button_title,
       primary: true,
@@ -170,7 +170,7 @@ export class CvToolComponent implements OnInit {
   ];
 
   generatePublicationsListDialogActions  = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: this.download_publication_list_button_title,
       primary: true,

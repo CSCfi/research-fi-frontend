@@ -14,6 +14,7 @@ import { ModelUtilsService } from '@shared/services/model-util.service';
 import { ErrorHandlerService } from '@shared/services/error-handler.service';
 import { ConsentAccordionComponent } from './consent-accordion/consent-accordion.component';
 import { DialogComponent } from '@shared/components/dialog/dialog.component';
+import { DialogAction } from 'src/types';
 import { AppSettingsService } from '@shared/services/app-settings.service';
 import { SnackbarService } from '@mydata/services/snackbar.service';
 import { ConsentDetailsComponent } from './consent-details/consent-details.component';
@@ -267,7 +268,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
       title: this.concent_management_cancel_concent,
       template,
       actions: [
-        { label: this.cancel_text, primary: false, method: 'close' },
+        { label: this.cancel_text, tertiary: true, method: 'close' },
         // The method 'add' runs the action without closing the dialog. The dialog is closed, when the request is done.
         {
           label: this.concent_management_cancel_concent,
@@ -287,7 +288,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
       title: this.concent_management_give_concent_button,
       template,
       actions: [
-        { label: this.cancel_text, primary: false, method: 'close' },
+        { label: this.cancel_text, tertiary: true, method: 'close' },
         {
           label: this.concent_management_give_concent,
           primary: true,
@@ -518,7 +519,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     { label: $localize`:@@close:Sulje`, primary: true, method: 'close' },
   ];
 
-  openDialog(props: { template: TemplateRef<any>; disableDialogClose: boolean; title: string; actions: { method: string; label: string; primary: boolean; action?: () => void }[] }){
+  openDialog(props: { template: TemplateRef<any>; disableDialogClose: boolean; title: string; actions: DialogAction[] }){
     this.dialogTitle = props.title;
     this.showDialog = true;
     this.dialogTemplate = props.template;

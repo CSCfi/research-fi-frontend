@@ -48,6 +48,7 @@ Copyright 2019 Ministry of Education and Culture, Finland
 
   @if (showDialog) {
     <app-dialog
+      [useNewTemplate]="true"
       [template]="dialogTemplate"
       [actions]="dialogActions"
       i18n-title="@@cooperation"

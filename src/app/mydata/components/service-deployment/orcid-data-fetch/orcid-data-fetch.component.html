@@ -38,6 +38,7 @@
 
   @if (loading) {
     <app-dialog
+      [useNewTemplate]="true"
       [template]="fetchingTemplate"
       [small]="true"
       [disableClose]="true"

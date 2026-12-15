@@ -231,6 +231,7 @@
 <!-- Reusable dialog -->
 @if (showDialog) {
   <app-dialog
+    [useNewTemplate]="true"
     [template]="dialogTemplate"
     [title]="dialogTitle"
     [extraContentTemplate]="dialogExtraContentTemplate"

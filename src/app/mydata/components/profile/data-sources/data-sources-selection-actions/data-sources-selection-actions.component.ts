@@ -85,7 +85,7 @@ export class DataSourcesSelectionActionsComponent implements OnInit, OnDestroy {
 
   // First is the publish button
   dialogActions: DialogAction[] = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'cancel' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'cancel' },
     { label: '', primary: true, method: '' },
   ];
 

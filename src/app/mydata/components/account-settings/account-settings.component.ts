@@ -98,7 +98,7 @@ export class AccountSettingsComponent implements OnInit {
   generalInfoDeleteProfile = $localize`:@@accountSettingsProfileRemovalInfo:Profiilin poistaminen tarkoittaa sitä, että julkinen profiilisi poistetaan ja ORCIDista tuomasi tiedot poistetaan. Myös kirjautumisen yhteydessä profiilityökaluun tallennetut tiedot poistetaan.`;
   deleteProfileModalText = $localize`:@@accountSettingsProfileRemovalModalText:Profiilin poistaminen tarkoittaa sitä, että julkinen profiilisi poistetaan ja ORCIDista tuomasi tiedot poistetaan. Myös kirjautumisen yhteydessä profiilityökaluun tallennetut tiedot poistetaan.`;
   deleteProfileDialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@deleteProfile:Poista profiili`,
       primary: true,
@@ -127,7 +127,7 @@ export class AccountSettingsComponent implements OnInit {
   showProfileModalText = $localize`:@@mydata.account.hide-modal.text:Piilottamasi profiili julkaistaan uudestaan niillä tiedoilla, jotka olet aiemmin valinnut julkisiksi Tiedejatutkimus.fi-palveluun.`;
 
   hideProfileDialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@hideProfile:Piilota profiili`,
       primary: true,
@@ -136,7 +136,7 @@ export class AccountSettingsComponent implements OnInit {
   ];
 
   showProfileDialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@mydata.account.republish-button.text:Julkaise profiili`,
       primary: true,
@@ -148,7 +148,7 @@ export class AccountSettingsComponent implements OnInit {
   automaticPublishingModalTitleEnable = $localize`:@@automaticPublishingModalTitle: Haluatko ottaa automaattisen julkaisemisen käyttöön?`;
   automaticPublishingModalTitleDisable = $localize`:@@automaticPublishingModalTitle: Haluatko ottaa automaattisen julkaisemisen pois käytöstä?`;
   automaticPublishingDialogActionsEnable = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@enableAutomaticPublishing:Ota automaattinen julkaiseminen käyttöön`,
       primary: true,
@@ -157,7 +157,7 @@ export class AccountSettingsComponent implements OnInit {
   ];
 
   automaticPublishingDialogActionsDisable = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@disableAutomaticPublishing:Ota automaattinen julkaiseminen pois käytöstä`,
       primary: true,
@@ -184,7 +184,7 @@ export class AccountSettingsComponent implements OnInit {
   orcidFetchModalTextEnable = $localize`:@@accountSettingsOrcidModalTextEnable:ORCID-palveluun lisäämäsi tai kotiorganisaatiossasi ORCID-tunnisteeseesi liitetyt uudet tiedot päivittyvät jatkossa automaattisesti julkiseen profiiliisi Tiedejatutkimus.fi-palvelussa.`;
   orcidFetchModalTextDisable = $localize`:@@accountSettingsOrcidModalTextDisable:ORCID-palveluun lisäämäsi tai kotiorganisaatiossasi ORCID-tunnisteeseesi liitetyt uudet tiedot eivät enää päivity automaattisesti julkiseen profiiliisi Tiedejatutkimus.fi-palvelussa.`;
   disableOrcidFetchDialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@disableOrcidDataFetch:Poista käytöstä`,
       primary: true,
@@ -193,7 +193,7 @@ export class AccountSettingsComponent implements OnInit {
   ];
 
   enableOrcidFetchDialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: $localize`:@@enableOrcidDataFetch:Ota käyttöön`,
       primary: true,

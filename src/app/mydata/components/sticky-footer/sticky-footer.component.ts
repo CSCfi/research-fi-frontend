@@ -108,11 +108,11 @@ export class StickyFooterComponent implements OnInit, OnDestroy {
     { label: $localize`:@@close:Sulje`, primary: true, method: 'close' },
   ];
   publishUpdatedProfileDialogActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'cancel' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'cancel' },
     { label: $localize`:@@publish:Julkaise`, primary: true, method: 'publish' },
   ];
   discardChangesActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: this.discardChanges,
       primary: true,
@@ -121,7 +121,7 @@ export class StickyFooterComponent implements OnInit, OnDestroy {
   ];
 
   republishActions = [
-    { label: $localize`:@@cancel:Peruuta`, primary: false, method: 'close' },
+    { label: $localize`:@@cancel:Peruuta`, tertiary: true, method: 'close' },
     {
       label: this.republishText,
       primary: true,

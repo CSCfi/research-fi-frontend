@@ -75,6 +75,7 @@
 </ng-template>
 
 <app-dialog
+        [useNewTemplate]="true"
         [template]="welcomeTemplate"
         [title]="localizedTitle"
         [actions]="localizedDialogActions$ | async"
