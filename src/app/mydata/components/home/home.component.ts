@@ -9,10 +9,9 @@ import { Component, OnInit } from '@angular/core';
 import { AppSettingsService } from '@shared/services/app-settings.service';
 import { UtilityService } from '@shared/services/utility.service';
 import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { NotificationService } from '@shared/services/notification.service';
 import { DialogEventsService } from '@shared/services/dialog-events.service';
-import { SecondaryButtonComponent } from '../../../shared/components/buttons/secondary-button/secondary-button.component';
 import { PrimaryActionButtonComponent } from '../../../shared/components/buttons/primary-action-button/primary-action-button.component';
 import { BannerDividerComponent } from '@shared/components/banner-divider/banner-divider.component';
 import { map, take } from 'rxjs/operators';
@@ -26,8 +25,6 @@ import { BannerContent, GeneralInfoBannerComponent } from '@shared/components/ge
     styleUrls: ['./home.component.scss'],
     imports: [
         PrimaryActionButtonComponent,
-        RouterLink,
-        SecondaryButtonComponent,
         BannerDividerComponent,
       SvgSpritesComponent,
       GeneralInfoBannerComponent
@@ -41,15 +38,15 @@ export class HomeComponent implements OnInit {
   additionalInfoText = $localize`:@@additionalInfo:Lisätietoa` + ':';
 
 
-  landing_profile_heading =  $localize`:@@landing_profile_heading:Profiili on ajantasainen ja luotettava kokonaiskuva tutkimusurastasi`;
-  landing_profile_body_text_bold =  $localize`:@@landing_profile_body_text_bold:Profiilityökalulla kokoat tutkimusurasi yhteen vaivattomasti yhdistämällä tiedot kotiorganisaatioistasi ja ORCID-profiilistasi.`;
-
-  landing_profile_body_text_bullet_1 =  $localize`:@@landing_profile_body_text_bullet_1:Tiedot profiilissasi säilyvät hallinnassasi riippumatta affiliaatiostasi`;
-  landing_profile_body_text_bullet_2 =  $localize`:@@landing_profile_body_text_bullet_2:Valitset itse, mitä haluat näyttää profiilissasi`;
-  landing_profile_body_text_bullet_3 =  $localize`:@@landing_profile_body_text_bullet_3:Julkaisu- ja uratietosi päivittyvät halutessasi automaattisesti suoraan niiden lähteistä`;
-  landing_profile_body_text_bullet_4 =  $localize`:@@landing_profile_body_text_bullet_4:Voit ladata Tutkimuseettisen neuvottelukunnan (TENK) mallin mukaisen CV:n sekä ajantasaisen julkaisuluettelon`;
-  landing_profile_body_text_bullet_5 =  $localize`:@@landing_profile_body_text_bullet_5:Profiilisi on helposti löydettävissä yhteistyökumppaneille, rahoittajille, medialle ja muille tutkimusyhteisön toimijoille`;
-  landing_profile_body_text =  $localize`:@@landing_profile_body_text:Profiilityökalun käyttöönotto edellyttää Suomi.fi-tunnistautumista ja kirjautumista ORCID iD:llä.`;
+  create_profile_of_your_information_heading = $localize`:@@create_profile_of_your_information_heading:Kokoa tiedoistasi asiantuntijaprofiili`;
+  create_profile_of_your_information_text = $localize`:@@create_profile_of_your_information_text:Profiilityökalulla rakennat selkeän ja päivittyvän kokonaiskuvan tutkimusurastasi. Työkalulla kokoat saavutuksesi kotiorganisaatiostasi ja ORCID-palvelusta yhteen julkiseen profiiliin.`;
+  profile_tool_properties = $localize`:@@profile_tool_properties:Profiilityökalun ominaisuuksia:`;
+  create_profile_bullet1 = $localize`:@@create_profile_bullet1:Oman datan hallinta: Voit valita tiedot, jotka haluat osaksi profiiliasi ja esikatsella niitä ennen julkaisua.`;
+  create_profile_bullet2 = $localize`:@@create_profile_bullet2:Yhteentoimivuus: Vähennät päällekkäistä raportointia ja helpotat tutkimuksesi uudelleenkäyttöä.`;
+  create_profile_bullet3 = $localize`:@@create_profile_bullet3:Löydettävyys: Teet itsesi ja oman osaamisesi löydettäväksi yhteistyömahdollisuuksille ja medialle.`;
+  create_profile_bullet4 = $localize`:@@create_profile_bullet4:Hyödynnettävyys: Voit ladata Tutkimuseettisen neuvottelukunnan (TENK) mallin mukaisen CV:n ja julkaisuluettelon.`;
+  create_profile_login_info = $localize`:@@create_profile_login_info:Profiilityökalun käyttöönotto edellyttää Suomi.fi-tunnistautumista ja kirjautumista ORCID-tunnuksillasi.`;
+  continueWithSuomiFiLogin = $localize`:@@continueWithSuomiFiLogin:Jatka tunnistautumalla (Suomi.fi)`;
 
   suomiFiAutheticationProblemSnackbarText = $localize`:@@suomiFiAutheticationProblemSnackbarText:Osalla käyttäjistä on ilmennyt virhetilanne Suomi.fi-tunnistautumisen jälkeen, joka estää pääsyn profiilin luontiin. Mikäli virhetilanne ilmenee, kirjautumista pääsee jatkamaan klikkaamalla "Kirjaudu sisään" -painiketta sivun ylälaidassa.`;
 

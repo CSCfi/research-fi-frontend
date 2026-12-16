@@ -79,7 +79,8 @@ export class WelcomeStepperComponent implements OnInit {
 
   doDialogAction(action: string) {
     if (action === 'createProfile') {
-      this.router.navigate(['mydata', 'service-deployment']);
+      // login=1 starts the Suomi.fi authentication, registration continues after it
+      this.router.navigate(['mydata', 'service-deployment'], { queryParams: { login: 1 } });
     }
 
     this.dialogEvents.setQuickstartState(false);

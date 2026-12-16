@@ -1347,7 +1347,7 @@
         "concent_management_state_ends_on": "Samtycket upphör",
         "concent_management_state_cancelled": "Samtycke återkallat",
         "concent_management_give_concent_button": "Tillåt utlämnande av dina publicerade uppgifter",
-        "concent_management_signed_in_as_user": "Du är inloggad som användare",
+        "concent_management_signed_in_as_user": "Du är inloggad som \nanvändare",
         "concent_management_signed_in_as_user_p1": "Du kan ge ditt samtycke till att uppgifter som har sparats och publicerats i din profil lämnas ut från",
         "concent_management_signed_in_as_user_p2": "tjänsten vidare.",
         "concent_management_by_your_cocent_text": "Med ditt samtycke",
@@ -1377,7 +1377,7 @@
         "concent_management_cancel_confirm1": "Om du återkallar ditt samtycke upphör samtycket för",
         "concent_management_cancel_confirm2": "organisationen att se uppgifterna som har sparats i din profil.",
         "concent_management_cancel_confirm3": "Efter att du har återkallat ditt samtycke har",
-        "concent_management_cancel_confirm4": "inte längre möjlighet att:",
+        "concent_management_cancel_confirm4": "inte möjlighet att:",
         "concent_management_cancel_confirm_bullet1": "ladda ner uppgifter om dina publikationer",
         "concent_management_cancel_confirm_bullet2": "se dina kontaktuppgifter",
         "concent_management_cancel_confirm_bullet3": "se uppgifter om dina affilieringar",
@@ -1395,6 +1395,7 @@
         "concent_management_new_concent": "Nytt samtycke",
         "concent_management_select_funder_name": "Välj finansiär",
         "concent_management_type_to_show_suggestions": "Skriv för att se förslag",
-        "concent_management_concent_already_exists": "Du har redan ett gällande samtycke med den valda organisationen"
+        "concent_management_concent_already_exists": "Du har redan ett gällande samtycke med den valda organisationen",
+        "profile_creation_wait_text": "Uppgifterna hämtas. Ett ögonblick..."
     }
 }

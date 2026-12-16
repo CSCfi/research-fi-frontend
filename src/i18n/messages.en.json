@@ -1340,7 +1340,7 @@
         "infraIsPartOfNumberSentenceStart": "Belongs to",
         "infraIsPartOfNumberSentenceEnd": "infrastructures",
         "infraHasPartNumberSentenceStart": "Includes",
-        "infraHasPartNumberSentenceEnd": "infrastructures",
+        "infraHasPartNumberSentenceEnd": "infrastrucutures",
         "concent_management_caption": "Consent management",
         "concent_management_intro1_p1": "With your consent",
         "concent_management_intro1_p2": "third parties outside the service can retrieve the information stored and published in your profile for use in their own services. You can withdraw your consent at any time. Withdrawal prevents any new disclosure of information based on this consent, but does not affect information that has already been transferred to another organisation’s systems.",
@@ -1397,6 +1397,7 @@
         "concent_management_new_concent": "New consent",
         "concent_management_select_funder_name": "Select the funder",
         "concent_management_type_to_show_suggestions": "Type to see suggestions",
-        "concent_management_concent_already_exists": "You already have an active consent with the selected organisation"
+        "concent_management_concent_already_exists": "You already have an active consent with the selected organisation",
+        "profile_creation_wait_text": "Importing data. Just a moment..."
     }
 }

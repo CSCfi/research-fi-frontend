@@ -1,0 +1,101 @@
+// The title of a step
+:host ::ng-deep .step-title {
+  font-size: 32px;
+  // 24px between the title and the text. The paragraphs below it are 16px apart
+  margin: 0 0 24px;
+}
+
+:host ::ng-deep .step-title ~ p {
+  margin-bottom: 16px;
+}
+
+// The buttons of a step are spread to the edges of the stepper content
+:host ::ng-deep .step-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  // 40px between the last text and the buttons. The margin of the text above is absorbed by this
+  margin-top: 40px;
+}
+
+// Selected and completed steps have a green icon with white text, and the lines leading to them are green too
+$active-step-color: #4caf50;
+$inactive-step-color: var(--purple-primary, #4546b9);
+
+.registration-stepper {
+  // Steps that are not reached yet have a white icon with a purple border and number, and a purple line before them
+  --mat-stepper-header-icon-background-color: var(--White, #fff);
+  --mat-stepper-header-icon-foreground-color: #{$inactive-step-color};
+  --mat-stepper-line-color: #{$inactive-step-color};
+
+  // No grey box on the step header when it is hovered, focused or clicked
+  --mat-stepper-header-hover-state-layer-color: transparent;
+  --mat-stepper-header-focus-state-layer-color: transparent;
+
+  ::ng-deep .mat-step-header .mat-ripple-element {
+    display: none;
+  }
+
+  // The icon of these steps is the green circle of the sprites file, so the icon itself has no background
+  --mat-stepper-header-selected-state-icon-background-color: transparent;
+  --mat-stepper-header-done-state-icon-background-color: transparent;
+  --mat-stepper-header-edit-state-icon-background-color: transparent;
+
+  // 24px of padding on all sides of the step content, Material has none at the top
+  ::ng-deep .mat-horizontal-content-container {
+    padding: 24px;
+  }
+
+  // The step icons are 34px instead of 24px. The dot (14.17px) is grown by the same ratio
+  ::ng-deep .mat-step-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  ::ng-deep .mat-step-icon:not(.mat-step-icon-selected, .mat-step-icon-state-done, .mat-step-icon-state-edit) {
+    box-sizing: border-box;
+    border: 2px solid $inactive-step-color;
+  }
+
+  .step-dot {
+    display: block;
+    width: 14.17px;
+    height: 14.17px;
+    border-radius: 50%;
+    background: $inactive-step-color;
+  }
+
+  // With the labels below the icons, a line between two steps is drawn from the ::after of the step before it,
+  // the line element between the steps and the ::before of the step after it.
+  // The lines are 4px thick, the transform keeps them centered on the icons
+  ::ng-deep .mat-stepper-horizontal-line {
+    border-top-width: 4px;
+    top: calc((var(--mat-stepper-header-height, 72px) - 24px) / 2 + 17px);
+    transform: translateY(-1.5px);
+  }
+
+  // The selectors match the ones of Material, which would otherwise override these.
+  // Material leaves a gap between the lines and the icons (50% - 20px, for 24px icons). The lines run up to the 34px icon
+  &.mat-stepper-label-position-bottom ::ng-deep .mat-horizontal-stepper-header:not(:first-child)::before,
+  &.mat-stepper-label-position-bottom ::ng-deep .mat-horizontal-stepper-header:not(:last-child)::after {
+    border-top-width: 4px;
+    width: calc(50% - 17px);
+    top: calc((var(--mat-stepper-header-height, 72px) - 24px) / 2 + 17px);
+    transform: translateY(-1.5px);
+  }
+
+  // A line is active when the step after it is selected or completed
+  ::ng-deep .mat-stepper-horizontal-line:has(+ .mat-step-header[aria-selected='true']),
+  ::ng-deep .mat-stepper-horizontal-line:has(+ .mat-step-header .mat-step-icon-state-done),
+  ::ng-deep .mat-stepper-horizontal-line:has(+ .mat-step-header .mat-step-icon-state-edit),
+  ::ng-deep .mat-step-header[aria-selected='true']::before,
+  ::ng-deep .mat-step-header:has(.mat-step-icon-state-done)::before,
+  ::ng-deep .mat-step-header:has(.mat-step-icon-state-edit)::before,
+  ::ng-deep .mat-step-header:has(+ .mat-stepper-horizontal-line + .mat-step-header[aria-selected='true'])::after,
+  ::ng-deep .mat-step-header:has(+ .mat-stepper-horizontal-line + .mat-step-header .mat-step-icon-state-done)::after,
+  ::ng-deep .mat-step-header:has(+ .mat-stepper-horizontal-line + .mat-step-header .mat-step-icon-state-edit)::after {
+    border-top-color: $active-step-color;
+  }
+}
