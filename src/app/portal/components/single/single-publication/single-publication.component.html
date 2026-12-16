@@ -506,7 +506,11 @@ Copyright 2019 Ministry of Education and Culture, Finland
                               }
                               <!-- Show label only if no search functionality -->
                               @if (!row.link) {
-                                <p class="td">{{ item[row.field] }}</p>
+                                <p class="td">{{
+                                  row.field === 'jufoClassCode' && item[row.field] === '0'
+                                    ? otherIdentifiedPublicationChannels
+                                    : item[row.field]
+                                }}</p>
                               }
                             </div>
                           }
