@@ -5,7 +5,7 @@
     @if (!loading) {
       <!-- Active consents -->
       <div class="mt-4">
-        <h4 class="mb-3">{{ concent_management_active_concents }}</h4>
+        <h4 class="mb-2">{{ concent_management_active_concents }}</h4>
         @if (activeConsentRecords().length > 0) {
           <app-consent-accordion
                   [targets]="activeConsentRecords()"
@@ -14,14 +14,14 @@
                   (continueConsent)="confirmGrant($event, grantConsentTemplate)"
           ></app-consent-accordion>
         } @else {
-          <div>{{ concent_management_no_active_concents }}</div>
+          <div class="mb-4">{{ concent_management_no_active_concents }}</div>
         }
       </div>
 
       <!-- Cancelled and expired consents -->
       @if (inactiveConsentRecords().length > 0) {
-        <div class="mt-4">
-          <h4 class="mb-3">{{ concent_management_inactive_concents }}</h4>
+        <div class="mt-2">
+          <h4 class="mb-2">{{ concent_management_inactive_concents }}</h4>
           <app-consent-accordion
                   [targets]="inactiveConsentRecords()"
                   [processingOrgNodeId]="processingOrgNodeId()"

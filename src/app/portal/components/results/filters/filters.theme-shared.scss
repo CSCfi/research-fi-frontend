@@ -98,6 +98,26 @@
       background: mat-color($primary, 50);
     }
 
+    // Title and options of a single filter with several options share the same background
+    .single-checkbox-group {
+      background: mat-color($primary, 50);
+      border-radius: 4px;
+
+      .row.single {
+        background: transparent;
+        margin: 0;
+      }
+
+      // The options use the background of the box instead of the container color of the list
+      mat-selection-list,
+      .mat-mdc-list-option,
+      .mat-mdc-list-item {
+        --mat-list-list-item-container-color: transparent;
+        --mdc-list-list-item-container-color: transparent;
+        background: transparent;
+      }
+    }
+
     .mat-expansion-indicator:after {
       color: mat-color($primary) !important;
     }

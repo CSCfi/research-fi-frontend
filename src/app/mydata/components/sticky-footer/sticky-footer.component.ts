@@ -17,7 +17,7 @@ import { TertiaryButtonComponent } from '@shared/components/buttons/tertiary-but
 import {
   AutomaticPublishingSettingsComponent
 } from '@mydata/components/automatic-publishing-settings/automatic-publishing-settings.component';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, combineLatest } from 'rxjs';
 import { DialogEventsService } from '@shared/services/dialog-events.service';
 import { BiographyService } from '@mydata/services/biography.service';
 
@@ -47,7 +47,11 @@ export class StickyFooterComponent implements OnInit, OnDestroy {
   automaticPublishing$: any;
   orcid: string;
 
-  isProfilePublished = this.draftService.person$.pipe(map((person) => person != null ));
+  // There is a delay after published profile gets saved to back end. Wait for data update and show spinner and disabled button for the first publish
+  hasPublicProfile = this.draftService.person$.pipe(map((person) => person != null));
+  isProfilePublished = combineLatest([this.hasPublicProfile, this.draftService.publishedInSession$]).pipe(
+    map(([hasPublicProfile, publishedInSession]) => hasPublicProfile || publishedInSession)
+  );
   isDraftProfileChanged =  this.draftService.edited$;
   isProfileVisible = this.profileService.getProfileVisibilityObservable();
   publishingInProgress = this.draftService.getPublishingInProgressObservable();

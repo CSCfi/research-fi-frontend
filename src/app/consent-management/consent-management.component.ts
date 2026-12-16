@@ -14,12 +14,6 @@ import { ConsentService } from '@mydata/services/consent.service';
 import { ConsentLocalizedText, ConsentTarget, isConsentActive, parseConsentDate } from '@mydata/models/consent.model';
 import { ModelUtilsService } from '@shared/services/model-util.service';
 import { ErrorHandlerService } from '@shared/services/error-handler.service';
-import {
-  generateMockConsentHistory,
-  generateMockConsentTargets,
-  grantMockConsent,
-  withdrawMockConsent,
-} from './consent-mock-data';
 import { ConsentAccordionComponent } from './consent-accordion/consent-accordion.component';
 import { DialogComponent } from '@shared/components/dialog/dialog.component';
 import { AppSettingsService } from '@shared/services/app-settings.service';
@@ -197,11 +191,6 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
     return this.modelUtils.filterTranslationFromElement(text);
   }
 
-  private useMockData = false;
-  // Generated once, so the demo data stays the same when the lists are refreshed
-  private mockTargets: ConsentTarget[];
-  private mockHistory: ConsentTarget[];
-
   // The combobox returns the focus to the input after a selection. Without this the list would open again right away
   private selecting = false;
 
@@ -275,14 +264,7 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   async loadConsentData() {
     try {
-      let targets: ConsentTarget[];
-      let records: ConsentTarget[];
-      if (this.useMockData) {
-        targets = this.mockTargets ??= generateMockConsentTargets();
-        records = this.mockHistory ??= generateMockConsentHistory(targets);
-      } else {
-        [targets, records] = await Promise.all([this.consentService.getTargets(), this.consentService.getConsents()]);
-      }
+      const [targets, records] = await Promise.all([this.consentService.getTargets(), this.consentService.getConsents()]);
       this.consentRecords.set(this.sortRecords(records));
       // All targets from the back end are listed, also those the user has already given a consent to
       this.availableTargets.set(targets);
@@ -467,20 +449,12 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
 
   async grantConsent(target: ConsentTarget): Promise<ActionResult> {
     return this.runAction(target, async () => {
-      if (this.useMockData) {
-        grantMockConsent(target.orgNodeId, this.mockTargets, this.mockHistory);
-        return;
-      }
       await this.consentService.grantConsent(target.orgNodeId);
     });
   }
 
   async withdrawConsent(target: ConsentTarget): Promise<ActionResult> {
     return this.runAction(target, async () => {
-      if (this.useMockData) {
-        withdrawMockConsent(target.orgNodeId, this.mockTargets, this.mockHistory);
-        return;
-      }
       await this.consentService.withdrawConsent(target.orgNodeId);
     });
   }
@@ -520,19 +494,19 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   }
 
   concent_management_caption = $localize`:@@concent_management_caption:Suostumusten hallinta`;
-  concent_management_search_placeholder = $localize`:@@concent_management_search_placeholder:Hae organisaatiota`;
+  concent_management_search_placeholder = $localize`:@@concent_management_search_placeholder:Kirjoita hyödyntävän organisaation nimi`;
   concent_management_no_search_results = $localize`:@@concent_management_no_search_results:Ei hakutuloksia`;
   concent_management_cancelled_succesfully = $localize`:@@concent_management_cancelled_succesfully:Suostumus on peruutettu onnistuneesti`;
-  concent_management_error_text_fetch = $localize`:@@concent_management_error_text_fetch:Virhe suostumustietojen hakemisessa.`;
+  concent_management_error_text_fetch = $localize`:@@concent_management_error_text_fetch:Virhe suostumustietojen hakemisessa`;
   concent_management_intro1_p1 = $localize`:@@concent_management_intro1_p1:Suostumuksellasi`;
-  research_fi = $localize`:@@footer.title.portal:Tiedejatutkimus.fi`;
+  research_fi = $localize`:@@footer.title.portal:Tiedejatutkimus.fi`.trim();
 
   concent_management_intro1_p2 = $localize`:@@concent_management_intro1_p2:-palvelun ulkopuoliset tahot voivat hakea profiiliisi tallennettuja ja julkaistuja tietoja omiin palveluihinsa. Voit peruuttaa suostumuksesi milloin tahansa. Peruuttaminen estää uusien tietojen luovuttamisen tämän suostumuksen perusteella, mutta ei vaikuta tietoihin, jotka on jo aiemmin siirretty toisen organisaation järjestelmiin.`;
   concent_management_give_concent_button = $localize`:@@concent_management_give_concent_button:Salli julkaisemiesi tietojesi luovuttaminen`;
   concent_management_signed_in_as_user = $localize`:@@concent_management_signed_in_as_user:Olet kirjautunut käyttäjänä`;
   concent_management_signed_in_as_user_p1 = $localize`:@@concent_management_signed_in_as_user_p1:Voit antaa suostumuksen siihen, että profiiliisi tallennettuja ja julkaistuja tietoja luovutetaan`;
   concent_management_signed_in_as_user_p2 = $localize`:@@concent_management_signed_in_as_user_p2:-palvelusta edelleen.`;
-  concent_management_cancel_info_text = $localize`:@@concent_management_cancel_info_text:Voit peruuttaa suostumuksesi milloin tahansa. Peruuttaminen estää uusien tietojen luovuttamisen tämän suostumuksen perusteella, mutta ei vaikuta tietoihin, jotka on jo aiemmin siirretty organisaation järjestelmiin.`;
+  concent_management_cancel_info_text = $localize`:@@concent_management_cancel_info_text:Voit peruuttaa suostumuksesi milloin tahansa. Peruuttaminen estää uusien tietojen luovuttamisen tämän suostumuksen perusteella, mutta ei vaikuta tietoihin, jotka on jo aiemmin siirretty toisen organisaation järjestelmiin.`;
   concent_management_success_modal_text1 = $localize`:@@concent_management_concent_given_p1:Suostumus on annettu onnistuneesti ja`;
   concent_management_success_modal_text2 = $localize`:@@concent_management_concent_given_p2:voi nyt hakea tietojasi.`;
   concent_management_success_modal_text3 = $localize`:@@concent_management_redirect_text_p1:Sinut ohjataan takaisin tietoja hyödyntävään palveluun`;
@@ -543,13 +517,13 @@ export class ConsentManagementComponent implements OnInit, OnDestroy {
   concent_management_code1 = $localize`:@@concent_management_code1:Rahoitushakemusten valmistelu ja esitäyttö`;
   concent_management_code2 = $localize`:@@concent_management_code2:Myönnetyn rahoituksen raportointi ja seuranta`;
   concent_management_code3 = $localize`:@@concent_management_code3:Haetun ja myönnetyn rahoituksen analyysi`;
-  concent_management_active_concents = $localize`:@@concent_management_active_concents:Voimassaolevat suostumukset`;
+  concent_management_active_concents = $localize`:@@concent_management_active_concents:Voimassa olevat suostumukset`;
   concent_management_new_concent = $localize`:@@concent_management_new_concent:Uusi suostumus`;
   concent_management_select_funder_name = $localize`:@@concent_management_select_funder_name:Valitse rahoittajan nimi`;
   concent_management_type_to_show_suggestions = $localize`:@@concent_management_type_to_show_suggestions:Kirjoita nähdäksesi ehdotuksia`;
-  concent_management_no_active_concents = $localize`:@@concent_management_no_active_concents:Ei voimassaolevia suostumuksia`;
+  concent_management_no_active_concents = $localize`:@@concent_management_no_active_concents:Ei voimassa olevia suostumuksia`;
   concent_management_inactive_concents = $localize`:@@concent_management_inactive_concents:Päättyneet suostumukset`;
-  concent_management_concent_already_exists = $localize`:@@concent_management_concent_already_exists:Sinulla on jo voimassaoleva suostumus valitun organisaation kanssa.`;
+  concent_management_concent_already_exists = $localize`:@@concent_management_concent_already_exists:Sinulla on jo voimassa oleva suostumus valitun organisaation kanssa`;
   concent_management_error_text_save = $localize`:@@concent_management_error_text_save:Virhe suostumustietojen tallentamisessa`;
   concent_management_cancel_confirm1 = $localize`:@@concent_management_cancel_confirm1:Suostumuksen peruuttaminen poistaa organisaatiolle`;
   concent_management_cancel_confirm2 = $localize`:@@concent_management_cancel_confirm2:annetun suostumuksen nähdä profiiliisi tallennetut tiedot.`;

@@ -1,9 +1,6 @@
 
-import { Component, Inject, OnDestroy, OnInit, DOCUMENT } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, Inject, Input, DOCUMENT } from '@angular/core';
 import { OrcidAccoungLinkingService } from '@mydata/services/orcid-account-linking.service';
-import { OidcSecurityService } from 'angular-auth-oidc-client';
-import { Subscription } from 'rxjs';
 import { PrimaryActionButtonComponent } from '../../../../shared/components/buttons/primary-action-button/primary-action-button.component';
 import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.component';
 
@@ -13,37 +10,31 @@ import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.
     styleUrls: ['./orcid-login.component.scss'],
     imports: [PrimaryActionButtonComponent, SvgSpritesComponent]
 })
-export class OrcidLoginComponent implements OnInit, OnDestroy {
-  profileName: string;
-  userDataSub: Subscription;
+export class OrcidLoginComponent {
+  // The terms of use and the privacy policy must be approved before ORCID login
+  @Input() disabled = false;
+
   orcidLink: string;
 
+  create_profile_step2_title = $localize`:@@create_profile_step2_title:Kirjaudu ORCID-palveluun`;
+  create_profile_step2_text1 = $localize`:@@create_profile_step2_text1:Profiilityökalun käyttöönotto edellyttää, että ORCID-palveluun tallentamasi julkiset tiedot tallennetaan profiiliin. Voit valita myöhemmin mitkä tiedoista asetat julkisesti näkyville. Kirjautuessasi ORCID-palveluun annat luvan tietojesi siirtämiseen.`;
+  create_profile_step2_text2 = $localize`:@@create_profile_step2_text2:Jos sinulla ei ole tunnusta voit luoda sen ORCID-palvelussa:`;
+  create_profile_step2_text1_link_text = $localize`:@@create_profile_step2_text1_link_text:Luo ORCID-tunnus`;
+  create_profile_step2_button_text = $localize`:@@create_profile_step2_button_text:Kirjaudu ORCID-palveluun`;
+
   constructor(
-    private oidcSecurityService: OidcSecurityService,
     private orcidAccountLinkingService: OrcidAccoungLinkingService,
-    @Inject(DOCUMENT) private document: any,
-    private router: Router
+    @Inject(DOCUMENT) private document: any
   ) {}
-
-  ngOnInit(): void {
-    this.userDataSub = this.oidcSecurityService.userData$.subscribe((data) => {
-      if (data.userData) {
-        const userData = data.userData;
-        this.profileName = userData?.name;
-
-        // Redirect to profile view if ORCID is already linked
-        if (userData.orcid) {
-          this.router.navigate(['/mydata/profile']);
-        }
-      }
-    });
-  }
 
   async getOrcidLink() {
     this.orcidLink = await this.orcidAccountLinkingService.getOrcidLink();
   }
 
   loginOrcid() {
+    if (this.disabled) {
+      return;
+    }
     this.getOrcidLink().then(() => {
       if (this.orcidLink) {
         this.document.location.href = this.orcidLink;
@@ -51,9 +42,5 @@ export class OrcidLoginComponent implements OnInit, OnDestroy {
         console.error('Unable to get ORCID link');
       }
     });
-  }
-
-  ngOnDestroy(): void {
-    this.userDataSub?.unsubscribe();
   }
 }

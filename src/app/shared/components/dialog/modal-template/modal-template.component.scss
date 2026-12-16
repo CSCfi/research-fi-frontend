@@ -21,3 +21,18 @@
 
 }
 
+// The dialogs of the terms of use and the processing of personal data in the registration (extraClass terms-dialog).
+// The dialog surface has its own scrollbar and so has the content, so a long text got two of them.
+// The content area takes the height that is left from the header and the actions, and only it scrolls.
+// 20px of margin around the dialog, see .mat-mdc-dialog-container
+:host-context(.terms-dialog) .modal-template-wrap {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 40px);
+
+  mat-dialog-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none !important;
+  }
+}

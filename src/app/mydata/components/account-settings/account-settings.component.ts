@@ -46,8 +46,7 @@ import { ConsentManagementComponent } from '../../../consent-management/consent-
     MydataSideNavigationComponent,
     StickyFooterComponent,
     AutomaticPublishingSettingsComponent,
-    GeneralInfoBannerComponent,
-      ConsentManagementComponent
+    GeneralInfoBannerComponent, ConsentManagementComponent
     ]
 })
 export class AccountSettingsComponent implements OnInit {
