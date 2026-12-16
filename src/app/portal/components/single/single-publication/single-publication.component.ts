@@ -231,6 +231,8 @@ export class SinglePublicationComponent
     },
   ];
 
+  otherIdentifiedPublicationChannels = $localize`:@@otherIdentifiedPublicationChannels:Muut tunnistetut julkaisukanavat`;
+
   mediumFields = [
     {
       label: $localize`Lehti/Sarja`,
@@ -291,6 +293,7 @@ export class SinglePublicationComponent
       field: 'jufoClassCode',
       link: false,
       linkPath: '/results/publications?page=1&juFo=',
+      tooltip: $localize`:@@pJufoLevel3Tooltip:Huom. Julkaisukanava ei ole voinut saada tasoluokitusta 3 julkaisuvuoden 2026 jälkeen.`,
     },
   ];
 
@@ -663,6 +666,11 @@ export class SinglePublicationComponent
     this.typeFields = this.typeFields.filter((item) => checkEmpty(item));
     // Jufo code 0 must be shown, so exception added. Check empty function cannot be used, since in interprets 0 as empty.
     this.mediumFields = this.mediumFields.filter((item) => item.field !== 'jufoClassCode' ? checkEmpty(item) : checkIfValueExists(item));
+    // The tooltip of the Julkaisufoorumitaso is shown only for publications from 2027 onwards
+    const jufoLevel = this.mediumFields.find((item) => item.field === 'jufoClassCode');
+    if (jufoLevel && !(Number(this.responseData.publications[0].publicationYear) >= 2027)) {
+      jufoLevel.tooltip = '';
+    }
     this.linksFields = this.linksFields.filter((item) => checkEmpty(item));
     this.otherFields = this.otherFields.filter((item) => checkEmpty(item));
     this.open_accessFields = this.open_accessFields.filter((item) =>
