@@ -828,21 +828,17 @@
             <div [innerHTML]='element.publicationName'></div>
           </a>
 
-          <div style='margin-top: 0.5rem'>
+          <div class="d-flex flex-wrap flex-md-nowrap align-items-center row-gap-2 mt-2">
             @if (element.badges.peerReviewed) {
-              <div style='width: 115px; display: inline-block'>
-                <app-tag-peer-reviewed></app-tag-peer-reviewed>
-              </div>
+              <app-tag-peer-reviewed></app-tag-peer-reviewed>
             }
 
             @if (element.badges.openAccess) {
-              <div style='display: inline-block'>
-                <app-tag-open-access [link]='element.badges.openAccess'></app-tag-open-access>
-              </div>
+              <app-tag-open-access [link]='element.badges.openAccess'></app-tag-open-access>
             }
 
             @if (element.badges.doi) {
-              <div>
+              <div class="w-100">
                 <app-tag-doi [link]='element.badges.doi'></app-tag-doi>
               </div>
             }
