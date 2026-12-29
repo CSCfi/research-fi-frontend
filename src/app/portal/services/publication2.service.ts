@@ -613,11 +613,30 @@ function matchingTerms(searchParams: SearchParams) {
     };
   }
 
-  return {
+  const queryString = (fields: string[]) => ({
     query_string: {
       query: q,
-      fields: ["publicationName", "authorsText", "publisherName"],
+      fields: fields,
       default_operator: "OR"
+    }
+  });
+
+  // identifiedTopics and keywords are mapped as nested, so they can only be searched with nested queries
+  const nestedQueryString = (path: string, field: string) => ({
+    nested: {
+      path: path,
+      query: queryString([`${path}.${field}`])
+    }
+  });
+
+  return {
+    bool: {
+      should: [
+        queryString(["publicationName", "authorsText", "publisherName"]),
+        nestedQueryString("identifiedTopics", "topic"),
+        nestedQueryString("keywords", "keyword")
+      ],
+      minimum_should_match: 1
     }
   };
 }
