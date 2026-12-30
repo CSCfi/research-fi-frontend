@@ -14,6 +14,7 @@ import {
 } from '../publication/field-of-science.model';
 import { AppSettingsService } from '@shared/services/app-settings.service';
 import { DatasetRelations } from '@portal/constants/dataset-constants';
+import { normalizeDataset } from './dataset-normalize';
 
 export interface OrganizationActor {
   name: string;
@@ -78,7 +79,8 @@ export class DatasetAdapter implements Adapter<Dataset> {
 
   private organizationActors: OrganizationActor[] = [];
 
-  adapt(item: any): Dataset {
+  adapt(source: any): Dataset {
+    const item = normalizeDataset(source);
     const locale = this.appSettingsService.currentLocale;
     const capitalizedLocale = this.appSettingsService.capitalizedLocale;
 

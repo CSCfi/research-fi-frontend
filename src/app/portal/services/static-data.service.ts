@@ -498,25 +498,13 @@ export class StaticDataService {
         break;
       }
       case 'dataset': {
+        // Only the fields that aren't nested, see dataset-queries.ts for the others
         res = [
-          'nameFi^2',
-          'nameEn^2',
-          'nameSv^2',
-          'descriptionFi',
-          'descriptionEn',
-          'descriptionSv',
           'datasetCreated',
-          'fieldsOfScience.nameFiScience',
-          'fieldsOfScience.nameEnScience',
-          'fieldsOfScience.nameSvScience',
-          'identifier',
-          'accessType',
-          'keywords.keyword',
-          'dataCatalog.identifier',
-          'dataCatalog.nameFi',
-          'dataCatalog.nameEn',
-          'dataCatalog.nameSv',
-          'fairdataUrl',
+          'datasetKeyIdentifier',
+          'accessType.codeValue',
+          'dataCatalog.datacatalogPersistentIdentifier.pidContent',
+          'dataCatalog.datacatalogTitle.descriptiveContent',
         ];
         break;
       }
@@ -629,18 +617,6 @@ export class StaticDataService {
         ];
         break;
       }
-      case 'dataset': {
-        res = [
-          'actor.sector.organization.OrganizationNameFi',
-          'actor.sector.organization.OrganizationNameEn',
-          'actor.sector.organization.OrganizationNameSv',
-          'actor.sector.organization.organizationUnit.organizationUnitNameFi',
-          'actor.sector.organization.organizationUnit.organizationUnitNameEn',
-          'actor.sector.organization.organizationUnit.organizationUnitNameSv',
-          'actor.sector.organization.organizationUnit.person.authorFullName',
-        ];
-        break;
-      }
       case 'infrastructure': {
         res = [
           'infraServices.serviceKeyIdentifier',
@@ -668,7 +644,7 @@ export class StaticDataService {
         break;
       }
       case 'dataset': {
-        res = [''];
+        res = ['mainOrganizationId.organizationKeyIdentifier'];
         break;
       }
       case 'infrastructure': {
@@ -722,7 +698,7 @@ export class StaticDataService {
       name: {
         publication: ['authorsTextSplitted'],
         funding: ['fundingContactPersonLastName', 'fundingContactPersonFirstNames'],
-        dataset: ['creatorsText'],
+        dataset: [''],
         infrastructure: [''],
         organization: [''],
         project: ['nameFi']
@@ -730,7 +706,7 @@ export class StaticDataService {
       title: {
         publication: ['publicationName'],
         funding: ['projectNameFi', 'projectNameSv', 'projectNameEn', 'projectAcronym'],
-        dataset: ['nameFi', 'nameSv', 'nameEn'],
+        dataset: [''],
         infrastructure: [
           'infraKeyIdentifier',
           'nameFi',
@@ -747,7 +723,7 @@ export class StaticDataService {
       keywords: {
         publication: ['keywords.keyword'],
         funding: ['keywords.keyword'],
-        dataset: ['keywords.keyword'],
+        dataset: [''],
         infrastructure: ['keywords.keyword'],
         organization: [''],
         project: ['keywords.keyword']
@@ -755,11 +731,7 @@ export class StaticDataService {
       organization: {
         publication: [''],
         funding: [''],
-        dataset: [
-          'actor.sector.organization.OrganizationNameFi',
-          'actor.sector.organization.OrganizationNameEn',
-          'actor.sector.organization.OrganizationNameSv'
-        ],
+        dataset: [''],
         infrastructure: [
           'responsibleOrganizationNameFi',
           'responsibleOrganizationNameEn',
@@ -814,12 +786,6 @@ export class StaticDataService {
             ];
             break;
           }
-          case 'dataset': {
-            res = [
-              'actor.sector.organization.organizationUnit.person.authorFullName',
-            ];
-            break;
-          }
         }
         break;
       }
@@ -841,14 +807,6 @@ export class StaticDataService {
               'fundingGroupPerson.consortiumOrganizationNameFi',
               'fundingGroupPerson.consortiumOrganizationNameEn',
               'fundingGroupPerson.consortiumOrganizationNameSv',
-            ];
-            break;
-          }
-          case 'dataset': {
-            res = [
-              'actor.sector.organization.organizationNameFi',
-              'actor.sector.organization.organizationNameEn',
-              'actor.sector.organization.organizationNameSv',
             ];
             break;
           }

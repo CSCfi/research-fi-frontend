@@ -21,6 +21,8 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TabNavigationButtonComponent } from '@portal/components/tab-navigation-button/tab-navigation-button.component';
 import { TooltipModule } from 'ngx-bootstrap/tooltip';
 import { SvgSpritesComponent } from '@shared/components/svg-sprites/svg-sprites.component';
+import { DATASET_INDEX } from '@portal/constants/es-indices';
+import { datasetNestedQueries } from '@portal/constants/dataset-queries';
 
 type IndexCounts = { [index: string]: number };
 type ButtonData = { label: string, icon: string, route: string, count: number, active: boolean, disabled?: boolean, queryParams?: Observable<any>};
@@ -77,7 +79,7 @@ export class TabNavigationComponent {
     });
   }
 
-  url = this.appConfigService.apiUrl + "publication,person,funding,dataset,funding-call,infrastructure,organization,project/_search?request_cache=true";
+  url = this.appConfigService.apiUrl + `publication,person,funding,${DATASET_INDEX},funding-call,infrastructure,organization,project/_search?request_cache=true`;
 
   showAll$ = new BehaviorSubject(false);
 
@@ -255,12 +257,12 @@ function payloadWithoutSearchKeywords() {
                 "must": [
                   {
                     "match": {
-                      "_index": "dataset"
+                      "_index": DATASET_INDEX
                     }
                   },
                   {
                     "term": {
-                      "isLatestVersion": 1
+                      "isLatestVersion": true
                     }
                   }
                 ]
@@ -690,96 +692,22 @@ function payloadWithSearchKeywords(keywords: string) {
               "must": [
                 {
                   "term": {
-                    "_index": "dataset"
+                    "_index": DATASET_INDEX
                   }
                 },
                 {
                   "bool": {
                     "should": [
-                      {
+                      ...['phrase_prefix', 'cross_fields'].map(type => ({
                         "multi_match": {
                           "query": keywords,
-                          "analyzer": "standard",
-                          "type": "phrase_prefix",
-                          "fields": [
-                            "nameFi^2",
-                            "nameEn^2",
-                            "nameSv^2",
-                            "descriptionFi",
-                            "descriptionEn",
-                            "descriptionSv",
-                            "datasetCreated",
-                            "fieldsOfScience.nameFiScience",
-                            "fieldsOfScience.nameEnScience",
-                            "fieldsOfScience.nameSvScience",
-                            "identifier",
-                            "accessType",
-                            "keywords.keyword",
-                            "dataCatalog.identifier",
-                            "dataCatalog.nameFi",
-                            "dataCatalog.nameEn",
-                            "dataCatalog.nameSv",
-                            "fairdataUrl"
-                          ],
-                          "operator": "AND",
-                          "lenient": "true",
-                          "max_expansions": 1024
-                        }
-                      },
-                      {
-                        "multi_match": {
-                          "query": keywords,
-                          "type": "cross_fields",
-                          "fields": [
-                            "nameFi^2",
-                            "nameEn^2",
-                            "nameSv^2",
-                            "descriptionFi",
-                            "descriptionEn",
-                            "descriptionSv",
-                            "datasetCreated",
-                            "fieldsOfScience.nameFiScience",
-                            "fieldsOfScience.nameEnScience",
-                            "fieldsOfScience.nameSvScience",
-                            "identifier",
-                            "accessType",
-                            "keywords.keyword",
-                            "dataCatalog.identifier",
-                            "dataCatalog.nameFi",
-                            "dataCatalog.nameEn",
-                            "dataCatalog.nameSv",
-                            "fairdataUrl"
-                          ],
+                          "type": type,
+                          "fields": ['datasetCreated', 'datasetKeyIdentifier', 'accessType.codeValue', 'dataCatalog.datacatalogPersistentIdentifier.pidContent', 'dataCatalog.datacatalogTitle.descriptiveContent'],
                           "operator": "AND",
                           "lenient": "true"
                         }
-                      },
-                      {
-                        "bool": {
-                          "should": {
-                            "nested": {
-                              "path": "actor.sector",
-                              "query": {
-                                "multi_match": {
-                                  "query": keywords,
-                                  "type": "cross_fields",
-                                  "fields": [
-                                    "actor.sector.organization.OrganizationNameFi",
-                                    "actor.sector.organization.OrganizationNameEn",
-                                    "actor.sector.organization.OrganizationNameSv",
-                                    "actor.sector.organization.organizationUnit.organizationUnitNameFi",
-                                    "actor.sector.organization.organizationUnit.organizationUnitNameEn",
-                                    "actor.sector.organization.organizationUnit.organizationUnitNameSv",
-                                    "actor.sector.organization.organizationUnit.person.authorFullName"
-                                  ],
-                                  "operator": "AND",
-                                  "lenient": "true"
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
+                      })),
+                      ...datasetNestedQueries(keywords)
                     ]
                   }
                 }
@@ -1090,12 +1018,12 @@ function payloadWithSearchKeywords(keywords: string) {
                 "must": [
                   {
                     "match": {
-                      "_index": "dataset"
+                      "_index": DATASET_INDEX
                     }
                   },
                   {
                     "term": {
-                      "isLatestVersion": 1
+                      "isLatestVersion": true
                     }
                   }
                 ]

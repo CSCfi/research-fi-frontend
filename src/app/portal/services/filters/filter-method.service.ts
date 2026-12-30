@@ -55,4 +55,33 @@ export class FilterMethodService {
     );
     return this.combined;
   }
+
+  // Organizations grouped by sector, used by the infrastructure and dataset filters
+  mapOrganizations(data) {
+    data.buckets = data.sector ? data.sector.buckets : [];
+    data.buckets.forEach((item) => {
+      item.id = item.sectorId.buckets[0].key;
+      item.subData = item.organizations.buckets;
+      item.subData.map((subItem) => {
+        subItem.label = subItem.key;
+        subItem.key = subItem.organizationId.buckets.pop()?.key?.toString();
+        // subItem.doc_count = subItem.filtered.filterCount.doc_count;
+      });
+      // Name variants of the same organization share an id, merge them into one entry
+      const merged = new Map();
+      item.subData.forEach((subItem) => {
+        const existing = merged.get(subItem.key);
+        if (existing) {
+          existing.doc_count += subItem.doc_count;
+        } else {
+          merged.set(subItem.key, subItem);
+        }
+      });
+      item.subData = [...merged.values()];
+    });
+    // Sort by sector id
+    data.buckets.sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
+
+    return data.buckets;
+  }
 }

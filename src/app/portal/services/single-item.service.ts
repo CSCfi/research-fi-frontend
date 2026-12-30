@@ -12,6 +12,7 @@ import { Subject, Observable } from 'rxjs';
 import { map } from 'rxjs/operators';
 import { AppConfigService } from 'src/app/shared/services/app-config-service.service';
 import { SettingsService } from './settings.service';
+import { DATASET_INDEX } from '@portal/constants/es-indices';
 
 @Injectable({
   providedIn: 'root',
@@ -41,7 +42,7 @@ export class SingleItemService {
     this.publicationApiUrl = this.apiUrl + 'publication/_search';
     this.personApiUrl = this.apiUrl + 'person/_search';
     this.fundingApiUrl = this.apiUrl + 'funding/_search';
-    this.datasetApiUrl = this.apiUrl + 'dataset/_search';
+    this.datasetApiUrl = this.apiUrl + DATASET_INDEX + '/_search';
     this.organizationApiUrl = this.apiUrl + 'organization/_search';
     this.infrastructureApiUrl = this.apiUrl + 'infrastructure/_search';
     this.infrastructureNetworkUrl = this.apiUrl + 'infranetwork/_search';
@@ -95,7 +96,7 @@ export class SingleItemService {
     return this.http
       .post<Search>(
         this.datasetApiUrl,
-        this.constructPayload('identifier.keyword', id)
+        this.constructPayload('datasetKeyIdentifier.keyword', id)
       )
       .pipe(map((data: any) => this.searchAdapter.adapt(data, 'datasets')));
   }
@@ -201,7 +202,7 @@ export class SingleItemService {
               },
               datasets: {
                 match: {
-                  _index: 'dataset',
+                  _index: DATASET_INDEX,
                 },
               },
               infrastructures: {

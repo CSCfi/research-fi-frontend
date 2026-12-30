@@ -5,6 +5,7 @@
 //  :author: CSC - IT Center for Science Ltd., Espoo Finland servicedesk@csc.fi
 //  :license: MIT
 
+import { datasetTitleSort } from '@portal/constants/dataset-queries';
 import { Injectable, Inject, LOCALE_ID } from '@angular/core';
 import { AppSettingsService } from '@shared/services/app-settings.service';
 
@@ -328,24 +329,37 @@ export class SortService {
         this.yearField = 'datasetCreated';
         switch (this.sortColumn) {
           case 'name': {
-            const sortString = 'name' + this.localeC + '.keyword';
-            this.sort = [
-              {
-                [sortString]: {
-                  order: this.sortDirection ? 'desc' : 'asc',
-                  unmapped_type: 'long',
-                },
-              },
-            ];
+            this.sort = datasetTitleSort(this.sortDirection ? 'desc' : 'asc', this.localeC);
             break;
           }
           case 'author': {
-            const sortString = 'creatorsText.keyword';
+            // Sorts by the first name shown in the creators column, which can be a person or an organization.
+            // Needs a script, because a field sort cannot pick the first item of a list
             this.sort = [
               {
-                [sortString]: {
+                _script: {
+                  type: 'string',
                   order: this.sortDirection ? 'desc' : 'asc',
-                  unmapped_type: 'long',
+                  script: {
+                    source: `
+                      def creators = params._source.datasetCreator;
+                      if (creators != null) {
+                        for (creator in creators) {
+                          def name = creator.actorIsPerson?.personName;
+                          def org = creator.actorIsOrganization?.organizationName;
+                          if (name == null && org != null) {
+                            name = org.fi != null ? org.fi : org.en != null ? org.en : org.sv != null ? org.sv : org.und;
+                          }
+                          if (name != null && name.trim().length() > 0) {
+                            return name.trim().toLowerCase();
+                          }
+                        }
+                      }
+                      return params.missing;
+                    `,
+                    // Datasets without creators are last in both directions
+                    params: { missing: this.sortDirection ? '' : '\uffff' },
+                  },
                 },
               },
             ];
