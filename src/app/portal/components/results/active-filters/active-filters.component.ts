@@ -521,7 +521,7 @@ export class ActiveFiltersComponent
                 source.participatingOrganizations
               ) {
                 setTimeout(() => {
-                  source.participatingOrganizations.sector?.buckets?.forEach(
+                  source.participatingOrganizations.buckets?.forEach(
                     (sector) => {
                       const org = sector.subData.find(
                         (x) => x.key === val.value
@@ -586,8 +586,8 @@ export class ActiveFiltersComponent
                   // Infrastructure & dataset organization names
                 } else if (tab === 'infrastructures' || tab === 'datasets') {
                   setTimeout(() => {
-                    if (source.organization.sector.buckets) {
-                      source.organization.sector.buckets.forEach((sector) => {
+                    if (source.organization.buckets) {
+                      source.organization.buckets.forEach((sector) => {
                         if (sector.subData.find((x) => x.key === val.value)) {
                           const foundIndex = this.activeFilters.findIndex(
                             (x) => x.value === val.value

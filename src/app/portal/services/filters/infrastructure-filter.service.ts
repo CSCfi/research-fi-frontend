@@ -9,7 +9,7 @@ import { Injectable } from '@angular/core';
 import { cloneDeep } from 'lodash-es';
 import { FilterConfigType } from 'src/types';
 import { date } from 'zod';
-import { FilterMethodService } from './filter-method.service';
+import { mapOrganizations } from './map-organizations';
 
 @Injectable({
   providedIn: 'root',
@@ -86,16 +86,16 @@ export class InfrastructureFilterService {
     /*{field: 'hasRelationToInternationalInfra', label: $localize`:@@hasRelationToInternationalInfra:Kuuluu kansainväliseen infrastruktuuriverkostoon.`, tooltip: ''}*/
   ];
 
-  constructor(private filterMethodService: FilterMethodService) {}
+  constructor() {}
 
   shapeData(data) {
     const source = data.aggregations;
     // Year
     source.year.buckets = this.mapYear(source.year.years.buckets);
     // Organization & sector
-    source.organization.buckets = this.filterMethodService.mapOrganizations(source.organization);
+    source.organization.buckets = mapOrganizations(source.organization);
     // Participating organization & sector
-    source.participatingOrganizations.buckets = this.filterMethodService.mapOrganizations(source.participatingOrganizations);
+    source.participatingOrganizations.buckets = mapOrganizations(source.participatingOrganizations);
     // Type
     source.type.buckets = this.typeLabel(source.type.types.buckets);
     // Field of science

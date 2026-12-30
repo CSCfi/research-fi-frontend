@@ -3,6 +3,7 @@ import { cloneDeep } from 'lodash-es';
 import { FilterConfigType } from 'src/types';
 import { StaticDataService } from '../static-data.service';
 import { FilterMethodService } from './filter-method.service';
+import { mapOrganizations } from './map-organizations';
 import { AppSettingsService } from '@shared/services/app-settings.service';
 
 @Injectable({
@@ -99,7 +100,7 @@ export class DatasetFilterService {
     const source = data.aggregations;
     source.year.buckets = this.mapYear(source.year.years.buckets);
     source.organization.sector = this.organizationsBySector(source.organization.orgs?.buckets);
-    source.organization.buckets = this.filterMethodService.mapOrganizations(source.organization);
+    source.organization.buckets = mapOrganizations(source.organization);
     source.dataSource.buckets = this.dataSource(
       source.dataSource.dataSources.buckets
     );
