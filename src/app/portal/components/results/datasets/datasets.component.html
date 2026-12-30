@@ -64,8 +64,6 @@ Copyright 2019 Ministry of Education and Culture, Finland
                     <app-tag-doi [linkDoi]="dataset.doi?.trim()"></app-tag-doi>
                   </div>
                 }
-                <!-- Dataset versions tag -->
-                <ng-container *ngTemplateOutlet="versionTag"></ng-container>
                 <!-- URN -->
                 <!-- URN -->
                 @if (dataset.urn?.trim()) {
@@ -73,6 +71,8 @@ Copyright 2019 Ministry of Education and Culture, Finland
                     <app-tag-doi [linkUrn]="dataset.urn?.trim()"></app-tag-doi>
                   </div>
                 }
+                <!-- Dataset versions tag -->
+                <ng-container *ngTemplateOutlet="versionTag"></ng-container>
               </div>
             </ng-template>
             <ng-template #datasetTagsColumn>
@@ -99,14 +99,14 @@ Copyright 2019 Ministry of Education and Culture, Finland
                     <app-tag-doi [linkDoi]="dataset.doi?.trim()"></app-tag-doi>
                   </div>
                 }
-                <!-- Dataset versions tag -->
-                <ng-container *ngTemplateOutlet="versionTag"></ng-container>
                 <!-- URN -->
                 @if (dataset.urn?.trim()) {
                   <div class="doi">
                     <app-tag-doi [linkUrn]="dataset.urn?.trim()"></app-tag-doi>
                   </div>
                 }
+                <!-- Dataset versions tag -->
+                <ng-container *ngTemplateOutlet="versionTag"></ng-container>
               </div>
             </ng-template>
             <!-- Template for version tag -->
