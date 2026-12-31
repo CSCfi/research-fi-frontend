@@ -518,7 +518,8 @@ export class PublicationFilterService {
 
   juFoCode(data) {
     const staticData = this.staticDataService.juFoCode;
-    const result = data.map(
+    // Level 3 is not shown in the filter
+    const result = data.filter((item) => item.key !== '3').map(
       (item) =>
         (item = {
           // label: staticData.find(code => code.key === item.key) ? staticData.find(code => code.key === item.key).label : '',
@@ -634,17 +635,21 @@ export class PublicationFilterService {
     }
   }
 
-  getOkmCollectedAmount(data: any[]) {
-    // Filter correct buckets
-    const trueSelection = data.filter((x) => ['1', '2', '9'].includes(x.key));
-    // Combine doc_count into single object
-    const reduced = trueSelection.reduce(
-      (curr, next) => {
-        curr.doc_count += next.doc_count;
-        return curr;
+  // Buckets of the filters aggregation, keyed by true (belongs to the data collection) and false
+  getOkmCollectedAmount(buckets: any) {
+    return [
+      {
+        key: 'true',
+        key_as_string: 'true',
+        doc_count: buckets?.true?.doc_count ?? 0,
+        label: $localize`:@@yes:Kyllä`,
       },
-      { key_as_string: 'true', doc_count: 0 }
-    );
-    return [reduced];
+      {
+        key: 'false',
+        key_as_string: 'false',
+        doc_count: buckets?.false?.doc_count ?? 0,
+        label: $localize`:@@no:Ei`,
+      },
+    ];
   }
 }

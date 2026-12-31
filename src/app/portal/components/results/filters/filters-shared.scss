@@ -278,6 +278,11 @@
       font-size: 15px;
       padding-bottom: 1rem;
     }
+
+    // The options are not bold like the title
+    .single-checkbox-group mat-selection-list {
+      font-weight: normal;
+    }
     /*  TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version.*/
     .mat-checkbox-inner-container {
       margin-right: 15px;

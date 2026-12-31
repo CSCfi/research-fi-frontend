@@ -580,9 +580,11 @@ export class AggregationService {
           },
           aggs: {
             publicationStatusCodes: {
-              terms: {
-                field: 'publicationStatusCode.keyword',
-                size: 10,
+              filters: {
+                filters: {
+                  true: { terms: { 'publicationStatusCode.keyword': ['1', '2', '9'] } },
+                  false: { term: { 'publicationStatusCode.keyword': '3' } },
+                },
               },
             },
           },
