@@ -9,6 +9,7 @@ import { Injectable } from '@angular/core';
 import { cloneDeep } from 'lodash-es';
 import { FilterConfigType } from 'src/types';
 import { date } from 'zod';
+import { mapOrganizations } from './map-organizations';
 
 @Injectable({
   providedIn: 'root',
@@ -92,9 +93,9 @@ export class InfrastructureFilterService {
     // Year
     source.year.buckets = this.mapYear(source.year.years.buckets);
     // Organization & sector
-    source.organization.buckets = this.mapOrganizations(source.organization);
+    source.organization.buckets = mapOrganizations(source.organization);
     // Participating organization & sector
-    source.participatingOrganizations.buckets = this.mapOrganizations(source.participatingOrganizations);
+    source.participatingOrganizations.buckets = mapOrganizations(source.participatingOrganizations);
     // Type
     source.type.buckets = this.typeLabel(source.type.types.buckets);
     // Field of science
@@ -153,34 +154,6 @@ export class InfrastructureFilterService {
       item.key = item.key.toString();
     });
     return clone;
-  }
-
-  mapOrganizations(data) {
-    data.buckets = data.sector ? data.sector.buckets : [];
-    data.buckets.forEach((item) => {
-      item.id = item.sectorId.buckets[0].key;
-      item.subData = item.organizations.buckets;
-      item.subData.map((subItem) => {
-        subItem.label = subItem.key;
-        subItem.key = subItem.organizationId.buckets.pop()?.key?.toString();
-        // subItem.doc_count = subItem.filtered.filterCount.doc_count;
-      });
-      // Name variants of the same organization share an id, merge them into one entry
-      const merged = new Map();
-      item.subData.forEach((subItem) => {
-        const existing = merged.get(subItem.key);
-        if (existing) {
-          existing.doc_count += subItem.doc_count;
-        } else {
-          merged.set(subItem.key, subItem);
-        }
-      });
-      item.subData = [...merged.values()];
-    });
-    // Sort by sector id
-    data.buckets.sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
-
-    return data.buckets;
   }
 
   typeLabel(data) {

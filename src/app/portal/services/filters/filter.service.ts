@@ -16,6 +16,7 @@ import {
 import { StaticDataService } from '../static-data.service';
 import { AggregationService } from './aggregation.service';
 import { TabChangeService } from '../tab-change.service';
+import { esIndexName } from '@portal/constants/es-indices';
 
 
 // This represents the state of visible filters in sidebar filters
@@ -105,6 +106,8 @@ export class FilterService {
   positionFilter: string[];
   dataSourceFilter: string[];
   accessTypeFilter: string[];
+  datasetLangFilter: string[];
+  datasetFieldFilter: string[];
   typeFilter: string[];
   infraFieldFilter: string[];
   currentFilters: any;
@@ -350,13 +353,14 @@ export class FilterService {
     // Datasets
     this.dataSourceFilter = this.basicFilter(
       filter.dataSource,
-      'dataCatalog.name' + this.localeC + '.keyword'
+      'dataCatalog.datacatalogTitle.descriptiveContent.keyword'
     );
     this.accessTypeFilter = this.basicFilter(
       filter.accessType,
-      'accessType.keyword'
+      'accessType.codeValue.keyword'
     );
-    this.langFilter = this.basicFilter(filter.lang, 'languages.languageCode');
+    this.datasetLangFilter = this.basicFilter(filter.lang, 'datasetLanguage.codeValue.keyword');
+    this.datasetFieldFilter = this.basicFilter(filter.field, 'fieldOfScience.codeValue.keyword');
 
     // Infrastructure
     this.typeFilter = this.basicFilter(
@@ -642,7 +646,7 @@ export class FilterService {
         break;
       }
       case 'datasets': {
-        const filterString = 'actor.sector.organization.organizationId.keyword';
+        const filterString = 'mainOrganizationId.organizationKeyIdentifier.keyword';
         filter.forEach((value) => {
           res.push({ term: { [filterString]: value } });
         });
@@ -1109,16 +1113,16 @@ export class FilterService {
       // Datasets
       ...basicFilter('dataset', this.dataSourceFilter),
       ...basicFilter('dataset', this.accessTypeFilter),
-      ...nestedFilter('dataset', this.organizationFilter, 'actor'),
-      ...nestedFilter('dataset', this.langFilter, 'languages'),
-      ...nestedFilter('dataset', this.fieldFilter, 'fieldsOfScience'),
+      ...basicFilter('dataset', this.organizationFilter),
+      ...nestedFilter('dataset', this.datasetLangFilter, 'datasetLanguage'),
+      ...nestedFilter('dataset', this.datasetFieldFilter, 'fieldOfScience'),
       // Datasets can have multiple different versions, display latest only
       ...(index === 'dataset'
         ? [
             {
               bool: {
                 should: {
-                  term: { isLatestVersion: 1 },
+                  term: { isLatestVersion: true },
                 },
               },
             },
@@ -1174,7 +1178,7 @@ export class FilterService {
     return {
       bool: {
         must: [
-          { term: { _index: index } },
+          { term: { _index: esIndexName(index) } },
           ...(searchTerm ? [query] : []),
           ...this.constructFilters(index),
         ],

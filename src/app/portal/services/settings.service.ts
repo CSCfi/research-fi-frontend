@@ -7,6 +7,8 @@
 
 import { Injectable } from '@angular/core';
 import { StaticDataService } from './static-data.service';
+import { DATASET_INDEX, esIndexName } from '@portal/constants/es-indices';
+import { datasetNestedQueries } from '@portal/constants/dataset-queries';
 
 @Injectable({
   providedIn: 'root'
@@ -23,7 +25,7 @@ export class SettingsService {
       'publication',
       'person',
       'funding',
-      'dataset',
+      DATASET_INDEX,
       'funding-call',
       'infrastructure',
       'organization',
@@ -76,7 +78,7 @@ export class SettingsService {
         must: [
           {
             term: {
-              _index: index
+              _index: esIndexName(index)
             }
           },
           {
@@ -153,7 +155,7 @@ export class SettingsService {
                 should: [
                   {
                     term: {
-                      isLatestVersion: 1
+                      isLatestVersion: true
                     }
                   }
                 ]
@@ -417,7 +419,8 @@ export class SettingsService {
         break;
       }
       case 'dataset': {
-        res = query('actor.sector');
+        // The related links of an organization use only the non-nested mainOrganizationId
+        res = this.related && !this.target ? [] : datasetNestedQueries(term, this.target);
         break;
       }
       case 'infrastructure': {
@@ -452,7 +455,7 @@ export class SettingsService {
             {
               bool: {
                 must: [
-                  { term: { _index: 'dataset' } },
+                  { term: { _index: DATASET_INDEX } },
                   this.querySettings('dataset', term)
                 ]
               }
@@ -539,12 +542,12 @@ export class SettingsService {
                   must: [
                     {
                       match: {
-                        _index: 'dataset'
+                        _index: DATASET_INDEX
                       }
                     },
                     {
                       term: {
-                        isLatestVersion: 1
+                        isLatestVersion: true
                       }
                     }
                   ]

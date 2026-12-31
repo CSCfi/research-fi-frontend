@@ -26,6 +26,7 @@ import {
   FundingCallAdapter,
 } from '@portal/models/funding-call.model';
 import { AppSettingsService } from '@shared/services/app-settings.service';
+import { DATASET_INDEX, esIndexName } from '@portal/constants/es-indices';
 
 @Injectable({
   providedIn: 'root',
@@ -127,7 +128,7 @@ export class SearchService {
               publications: { match: { _index: 'publication' } },
               persons: { match: { _index: 'person' } },
               fundings: { match: { _index: 'funding' } },
-              datasets: { bool: { must :[{ match: { _index:'dataset' } }, { term: { isLatestVersion: 1 }}]}},
+              datasets: { bool: { must :[{ match: { _index: DATASET_INDEX } }, { term: { isLatestVersion: true }}]}},
               infrastructures: { match: { _index: 'infrastructure' } },
               organizations: { match: { _index: 'organization' } },
               fundingCalls: { match: { _index: 'funding-call' } },
@@ -154,7 +155,7 @@ export class SearchService {
     );
     return this.http
       .post<Search>(
-        this.apiUrl + this.tabChangeService.tab.slice(0, -1) + '/_search?',
+        this.apiUrl + esIndexName(this.tabChangeService.tab.slice(0, -1)) + '/_search?',
         payload
       )
       .pipe(
@@ -238,12 +239,12 @@ export class SearchService {
                   must: [
                     {
                       match: {
-                        _index: 'dataset',
+                        _index: DATASET_INDEX,
                       },
                     },
                     {
                       term: {
-                        isLatestVersion: 1,
+                        isLatestVersion: true,
                       },
                     },
                   ],
@@ -289,7 +290,8 @@ export class SearchService {
       this.tabChangeService.tab === 'news'
         ? this.tabChangeService.tab
         : this.tabChangeService.tab.slice(0, -1);
-    return this.http.post<Search[]>(this.apiUrl + tab + '/_search?', aggs);
+    return this.http
+      .post<Search[]>(this.apiUrl + esIndexName(tab) + '/_search?', aggs);
   }
 
   // Used to translate active filters
@@ -301,10 +303,11 @@ export class SearchService {
       '',
       true
     );
-    return this.http.post<Search[]>(
-      this.apiUrl + currentTab + '/_search?' + 'request_cache=true',
-      aggs
-    );
+    return this.http
+      .post<Search[]>(
+        this.apiUrl + esIndexName(currentTab) + '/_search?' + 'request_cache=true',
+        aggs
+      );
   }
 
   getVisualData(
@@ -320,7 +323,7 @@ export class SearchService {
       );
       return this.http
         .post<Search[]>(
-          this.apiUrl + this.tabChangeService.tab.slice(0, -1) + '/_search?',
+          this.apiUrl + esIndexName(this.tabChangeService.tab.slice(0, -1)) + '/_search?',
           aggs
         )
         .pipe(
@@ -351,7 +354,7 @@ export class SearchService {
     );
     const payload = Object.assign(query, aggs);
     return this.http.post<Search[]>(
-      this.apiUrl + this.tabChangeService.tab.slice(0, -1) + '/_search?',
+      this.apiUrl + esIndexName(this.tabChangeService.tab.slice(0, -1)) + '/_search?',
       payload
     );
   }

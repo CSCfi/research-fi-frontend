@@ -272,15 +272,16 @@ export class ActiveFiltersComponent
                 } else if (this.fromYear) {
                   val.translation =
                     this.yearRange +
-                    this.fromYear +
-                    $localize`:@@yearFrom: alkaen`;
+                    $localize`:@@yearFrom: alkaen` +
+                    ' ' +
+                    this.fromYear;
                   val.warning = yearWarning ? true : false;
                 }
               }
 
               if (val.category === 'toYear') {
                 val.translation =
-                  this.yearRange + this.toYear + $localize`:@@yearTo: päättyen`;
+                  this.yearRange + $localize`:@@yearTo: päättyen` + ' ' + this.toYear;
                 val.warning = yearWarning ? true : false;
                 if (this.fromYear && this.toYear) {
                   val.hide = true;
@@ -520,7 +521,7 @@ export class ActiveFiltersComponent
                 source.participatingOrganizations
               ) {
                 setTimeout(() => {
-                  source.participatingOrganizations.sector?.buckets?.forEach(
+                  source.participatingOrganizations.buckets?.forEach(
                     (sector) => {
                       const org = sector.subData.find(
                         (x) => x.key === val.value
@@ -562,8 +563,8 @@ export class ActiveFiltersComponent
                     }
                   }, 1);
 
-                  // Dataset & persons organization name
-                } else if (tab === 'datasets' || tab === 'persons') {
+                  // Persons organization name
+                } else if (tab === 'persons') {
                   setTimeout(() => {
                     if (source.organization.sectorName.buckets) {
                       source.organization.sectorName.buckets.forEach(
@@ -582,11 +583,11 @@ export class ActiveFiltersComponent
                     }
                   }, 1);
 
-                  // Infrastructure organization names
-                } else if (tab === 'infrastructures') {
+                  // Infrastructure & dataset organization names
+                } else if (tab === 'infrastructures' || tab === 'datasets') {
                   setTimeout(() => {
-                    if (source.organization.sector.buckets) {
-                      source.organization.sector.buckets.forEach((sector) => {
+                    if (source.organization.buckets) {
+                      source.organization.buckets.forEach((sector) => {
                         if (sector.subData.find((x) => x.key === val.value)) {
                           const foundIndex = this.activeFilters.findIndex(
                             (x) => x.value === val.value

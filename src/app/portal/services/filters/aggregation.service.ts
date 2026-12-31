@@ -175,7 +175,7 @@ export class AggregationService {
         bool: {
           filter: filterActive(this.sortService.yearField),
           should: {
-            term: { isLatestVersion: 1 },
+            term: { isLatestVersion: true },
           },
         },
       },
@@ -206,7 +206,7 @@ export class AggregationService {
             ...(isDatasetsSection
               ? {
                 should: {
-                  term: { isLatestVersion: 1 },
+                  term: { isLatestVersion: true },
                 },
               }
               : []),
@@ -1421,91 +1421,42 @@ export class AggregationService {
       case 'datasets':
         payLoad.aggs.year = yearAggDatasets;
         payLoad.aggs.dataSource = basicAgg(
-          filterActive('dataCatalog.name' + this.localeC + '.keyword'),
+          filterActive('dataCatalog.datacatalogTitle.descriptiveContent.keyword'),
           'dataSources',
-          'dataCatalog.name' + this.localeC + '.keyword',
+          'dataCatalog.datacatalogTitle.descriptiveContent.keyword',
           null,
           50,
           true
         );
         payLoad.aggs.accessType = basicAgg(
-          filterActive('accessType.keyword'),
+          filterActive('accessType.codeValue.keyword'),
           'accessTypes',
-          'accessType.keyword',
+          'accessType.codeValue.keyword',
           null,
           null,
           true
         );
-        payLoad.aggs.organization = {
-          nested: {
-            path: 'actor.sector',
-          },
-          aggs: {
-            sectorName: {
-              terms: {
-                size: 50,
-                field: 'actor.sector.name' + this.localeC + 'Sector.keyword',
-                exclude: ' ',
-              },
-              aggs: {
-                sectorId: {
-                  terms: {
-                    size: 50,
-                    field: 'actor.sector.sectorId.keyword',
-                  },
-                },
-                org: {
-                  nested: {
-                    path: 'actor.sector.organization',
-                  },
-                  aggs: {
-                    organization: {
-                      terms: {
-                        size: 50,
-                        field:
-                          'actor.sector.organization.OrganizationName' +
-                          this.localeC +
-                          '.keyword',
-                      },
-                      aggs: {
-                        filtered: {
-                          reverse_nested: {},
-                          aggs: {
-                            filterCount: {
-                              filter: {
-                                bool: {
-                                  filter: filterActiveNested('actor'),
-                                  should: {
-                                    term: { isLatestVersion: 1 },
-                                  },
-                                },
-                              },
-                            },
-                          },
-                        },
-                        orgId: {
-                          terms: {
-                            size: 10,
-                            field:
-                              'actor.sector.organization.organizationId.keyword',
-                          },
-                        },
-                      },
-                    },
-                  },
-                },
-              },
-            },
-          },
+        payLoad.aggs.organization = basicAgg(
+          filterActive('mainOrganizationId.organizationKeyIdentifier.keyword'),
+          'orgs',
+          'mainOrganizationId.organizationKeyIdentifier.keyword',
+          null,
+          500,
+          true
+        );
+        // The organizations are not nested documents, so sub aggregations would mix up the names and sectors of
+        // datasets with several organizations. Those are read from a sample document instead
+        payLoad.aggs.organization.aggs.orgs.aggs = {
+          sample: { top_hits: { size: 1, _source: 'mainOrganizationId' } },
         };
         payLoad.aggs.lang = {
           nested: {
-            path: 'languages',
+            path: 'datasetLanguage',
           },
           aggs: {
             langs: {
               terms: {
-                field: 'languages.languageCode.keyword',
+                field: 'datasetLanguage.codeValue.keyword',
                 exclude: ' ',
                 size: 250,
                 order: {
@@ -1519,9 +1470,9 @@ export class AggregationService {
                     filterCount: {
                       filter: {
                         bool: {
-                          filter: filterActiveNested('languages'),
+                          filter: filterActiveNested('datasetLanguage'),
                           should: {
-                            term: { isLatestVersion: 1 },
+                            term: { isLatestVersion: true },
                           },
                         },
                       },
@@ -1530,7 +1481,7 @@ export class AggregationService {
                 },
                 language: {
                   terms: {
-                    field: 'languages.languageName' + this.localeC + '.keyword',
+                    field: 'datasetLanguage.codeLabel.' + this.localeC.toLowerCase() + '.keyword',
                   },
                 },
               },
@@ -1539,13 +1490,12 @@ export class AggregationService {
         };
         payLoad.aggs.field = {
           nested: {
-            path: 'fieldsOfScience',
+            path: 'fieldOfScience',
           },
           aggs: {
             fields: {
               terms: {
-                field:
-                  'fieldsOfScience.name' + this.localeC + 'Science.keyword',
+                field: 'fieldOfScience.codeLabel.' + this.localeC.toLowerCase() + '.keyword',
                 exclude: ' ',
                 size: 250,
                 order: {
@@ -1559,9 +1509,9 @@ export class AggregationService {
                     filterCount: {
                       filter: {
                         bool: {
-                          filter: filterActiveNested('fieldsOfScience'),
+                          filter: filterActiveNested('fieldOfScience'),
                           should: {
-                            term: { isLatestVersion: 1 },
+                            term: { isLatestVersion: true },
                           },
                         },
                       },
@@ -1570,7 +1520,7 @@ export class AggregationService {
                 },
                 fieldId: {
                   terms: {
-                    field: 'fieldsOfScience.fieldIdScience',
+                    field: 'fieldOfScience.codeValue.keyword',
                   },
                 },
               },

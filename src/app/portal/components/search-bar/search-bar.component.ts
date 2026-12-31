@@ -38,6 +38,8 @@ import { UtilityService } from '@shared/services/utility.service';
 import { FilterService } from '@portal/services/filters/filter.service';
 import { StaticDataService } from '@portal/services/static-data.service';
 import { AppSettingsService } from '@shared/services/app-settings.service';
+import { ModelUtilsService } from '@shared/services/model-util.service';
+import { normalizeDataset } from '@portal/models/dataset/dataset-normalize';
 import { MatMenuTrigger, MatMenu, MatMenuItem } from '@angular/material/menu';
 import { HighlightSearchPipe } from '../../pipes/highlight.pipe';
 import { NotificationBannerComponent } from '../../../shared/components/notification-banner/notification-banner.component';
@@ -149,7 +151,8 @@ export class SearchBarComponent implements OnInit, AfterViewInit, OnDestroy {
     @Inject(LOCALE_ID) protected localeId,
     private filterService: FilterService,
     private staticDataService: StaticDataService,
-    private appSettingsService: AppSettingsService
+    private appSettingsService: AppSettingsService,
+    private modelUtilService: ModelUtilsService
   ) {
     this.currentLocale = this.appSettingsService.capitalizedLocale;
     this.queryHistory = this.getHistory();
@@ -176,8 +179,6 @@ export class SearchBarComponent implements OnInit, AfterViewInit, OnDestroy {
     );
     this.queryField = new UntypedFormControl(this.currentTerm);
 
-    // Hotfix to set docList infrastructure field with locale
-    this.docList[2].field = this.docList[2].field + this.currentLocale;
   }
 
   ngAfterViewInit() {
@@ -243,6 +244,7 @@ export class SearchBarComponent implements OnInit, AfterViewInit, OnDestroy {
               const arr = [];
               this.autoSuggestResponse = response;
               const source = this.autoSuggestResponse[0].aggregations._index.buckets;
+              this.adaptDatasetSuggestions(source.dataset?.index_results.hits.hits);
 
               Object.keys(source)
                 .sort((a, b) => source[b].doc_count - source[a].doc_count)
@@ -270,6 +272,14 @@ export class SearchBarComponent implements OnInit, AfterViewInit, OnDestroy {
           this.completion = '';
         }
       });
+  }
+
+  // The dataset documents don't have the fields that docList refers to
+  private adaptDatasetSuggestions(hits: any[] = []) {
+    hits.forEach((hit) => {
+      const dataset = normalizeDataset(hit._source);
+      hit._source = { identifier: dataset.identifier, name: this.modelUtilService.checkTranslation('name', dataset) };
+    });
   }
 
   // Empty search with enter or space when close button is focused

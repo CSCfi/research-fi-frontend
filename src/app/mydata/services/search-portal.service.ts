@@ -1,3 +1,4 @@
+import { datasetTitleSort } from '@portal/constants/dataset-queries';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AppConfigService } from '@shared/services/app-config-service.service';
@@ -6,6 +7,7 @@ import { map } from 'rxjs/operators';
 import { Search, SearchAdapter } from '@portal/models/search.model';
 import { SettingsService } from '@portal/services/settings.service';
 import { AppSettingsService } from '@shared/services/app-settings.service';
+import { esIndexName } from '@portal/constants/es-indices';
 
 export interface Respone {
   hits: any;
@@ -52,10 +54,6 @@ export class SearchPortalService {
             sortField = 'publicationYear';
             break;
           }
-          case 'dataset': {
-            sortField = `name${this.locale}.keyword`;
-            break;
-          }
           case 'funding': {
             sortField = `projectName${this.locale}.keyword`;
             break;
@@ -64,11 +62,14 @@ export class SearchPortalService {
       }
     }
 
-    this.currentSort = {
-      [sortField]: {
-        order: sortSettings.direction
-      }
-    };
+    // Dataset titles are nested documents, so they need a sort of their own
+    this.currentSort = sortSettings.active === 'name' && groupId === 'dataset'
+      ? datasetTitleSort(sortSettings.direction, this.locale)
+      : {
+        [sortField]: {
+          order: sortSettings.direction
+        }
+      };
   }
 
   getDefaultSortField(groupId) {
@@ -109,7 +110,7 @@ export class SearchPortalService {
     // Leverage query generation method from portal
     const finalQuery = {
       'bool': {
-        'must': [{ 'term': { '_index': groupId } }, this.searchSettingsService.querySettings(groupId, term)]
+        'must': [{ 'term': { '_index': esIndexName(groupId) } }, this.searchSettingsService.querySettings(groupId, term)]
       }
     };
     let sort = undefined;
@@ -128,7 +129,7 @@ export class SearchPortalService {
         : {
           [this.getDefaultSortField(groupId)]: { order: 'desc', unmapped_type: 'long' }
         };
-      sort = [generalSort, '_score', '_score'];
+      sort = [].concat(generalSort, '_score', '_score');
     }
 
     const pageSettings = this.pageSettings;
@@ -144,7 +145,7 @@ export class SearchPortalService {
 
     // TODO: Map response
     return this.http
-      .post<Search>(this.apiUrl + `${groupId}/_search?`, payload)
+      .post<Search>(this.apiUrl + `${esIndexName(groupId)}/_search?`, payload)
       .pipe(map((data: any) => this.searchAdapter.adapt(data, groupId + 's')));
   }
 }

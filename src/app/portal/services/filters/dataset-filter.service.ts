@@ -3,6 +3,8 @@ import { cloneDeep } from 'lodash-es';
 import { FilterConfigType } from 'src/types';
 import { StaticDataService } from '../static-data.service';
 import { FilterMethodService } from './filter-method.service';
+import { mapOrganizations } from './map-organizations';
+import { AppSettingsService } from '@shared/services/app-settings.service';
 
 @Injectable({
   providedIn: 'root',
@@ -90,13 +92,15 @@ export class DatasetFilterService {
 
   constructor(
     private filterMethodService: FilterMethodService,
-    private staticDataService: StaticDataService
+    private staticDataService: StaticDataService,
+    private appSettingsService: AppSettingsService
   ) {}
 
   shapeData(data) {
     const source = data.aggregations;
     source.year.buckets = this.mapYear(source.year.years.buckets);
-    source.organization = this.organization(source.organization);
+    source.organization.sector = this.organizationsBySector(source.organization.orgs?.buckets);
+    source.organization.buckets = mapOrganizations(source.organization);
     source.dataSource.buckets = this.dataSource(
       source.dataSource.dataSources.buckets
     );
@@ -125,28 +129,36 @@ export class DatasetFilterService {
     return clone;
   }
 
-  organization(data) {
-    const source = cloneDeep(data) || [];
-    source.buckets = source.sectorName ? source.sectorName.buckets : [];
-    source.buckets.forEach((item) => {
-      item.subData = item.org.organization.buckets.filter(
-        (x) => x.filtered.filterCount.doc_count > 0 && x.key.trim().length > 0
+  // Groups the organizations by sector, in the same structure as in the infrastructure aggregations
+  organizationsBySector(organizations: any[] = []) {
+    const locale = this.appSettingsService.currentLocale;
+    const localized = (names) => (names?.[locale] || names?.fi || names?.en || names?.sv || names?.und || '').trim();
+    const sectors = new Map<string, any>();
+
+    organizations.forEach(({ key, doc_count, sample }) => {
+      // The sample document lists all of its organizations, pick the one of this bucket
+      const organization = sample.hits.hits[0]?._source.mainOrganizationId.find(
+        (x) => x.organizationKeyIdentifier === key
       );
-      item.subData.map((subItem) => {
-        subItem.label = subItem.label || subItem.key;
-        subItem.key = subItem.orgId.buckets[0]?.key;
-        subItem.doc_count = subItem.filtered.filterCount.doc_count;
-      });
-      item.doc_count = item.subData
-        .map((s) => s.doc_count)
-        .reduce((a, b) => a + b, 0);
+      const name = localized(organization?.organizationName);
+      if (!name) {
+        return;
+      }
+      const sectorId = organization.organizationSector?.codeValue;
+      if (!sectors.has(sectorId)) {
+        sectors.set(sectorId, {
+          key: localized(organization.organizationSector?.codeLabel),
+          doc_count: 0,
+          sectorId: { buckets: [{ key: sectorId }] },
+          organizations: { buckets: [] },
+        });
+      }
+      const sector = sectors.get(sectorId);
+      sector.doc_count += doc_count;
+      sector.organizations.buckets.push({ key: name, organizationId: { buckets: [{ key }] }, doc_count });
     });
 
-    // Sort based on sector id
-    source.buckets = source.buckets.sort(
-      (a, b) => a.sectorId.buckets[0].key - b.sectorId.buckets[0].key
-    );
-    return source;
+    return { buckets: [...sectors.values()] };
   }
 
   dataSource(data) {
